@@ -1,0 +1,109 @@
+{
+  "project_id": "test_a_character_animation",
+  "title": "Test A \u2014 Character Articulation & Acting",
+  "preset": "preview_landscape",
+  "approved": true,
+  "background_music": false,
+  "scenes": [
+    {
+      "scene_id": "char_acting_showcase",
+      "scene_mode": "cartoon_2d",
+      "duration": 10.0,
+      "environment": "campus_walkway",
+      "palette": "warm_earthy",
+      "ambient_bed": "ambient_morning_birds",
+      "ambient_gain_db": -16.0,
+      "transition_in": "fade_from_black",
+      "transition_out": "fade_to_black",
+      "camera": {
+        "shot_size": "medium",
+        "zoom_start": 1.04,
+        "zoom_end": 1.12,
+        "focus_x_start": 0.42,
+        "focus_x_end": 0.56,
+        "focus_y_start": 0.54,
+        "focus_y_end": 0.52
+      },
+      "characters": [
+        {
+          "char_id": "tunde_student",
+          "x": 0.3,
+          "ground_y": 0.77,
+          "scale": 1.18,
+          "facing": 1,
+          "actions": [
+            {
+              "type": "stand",
+              "start": 0.0,
+              "end": 1.0,
+              "emotion": "neutral"
+            },
+            {
+              "type": "blink",
+              "start": 0.6,
+              "end": 0.75
+            },
+            {
+              "type": "look_around",
+              "start": 1.0,
+              "end": 2.4,
+              "emotion": "focused"
+            },
+            {
+              "type": "head_move",
+              "start": 2.4,
+              "end": 3.5,
+              "tilt": 11.0,
+              "yaw": 0.55,
+              "emotion": "neutral"
+            },
+            {
+              "type": "raise_arm",
+              "start": 3.5,
+              "end": 4.9,
+              "arm_deg": 124,
+              "elbow_deg": 24,
+              "emotion": "happy"
+            },
+            {
+              "type": "walk",
+              "start": 5.0,
+              "end": 7.9,
+              "dx": 420,
+              "step_hz": 1.9,
+              "emotion": "determined"
+            },
+            {
+              "type": "react",
+              "start": 8.1,
+              "end": 9.8,
+              "emotion": "proud"
+            }
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "start": 0.2,
+          "end": 2.4,
+          "text": "Stand, blink & look around"
+        },
+        {
+          "start": 2.5,
+          "end": 4.9,
+          "text": "Head tilt & arm raise with anticipation"
+        },
+        {
+          "start": 5.0,
+          "end": 7.9,
+          "text": "Grounded walk cycle & secondary backpack motion"
+        },
+        {
+          "start": 8.0,
+          "end": 9.8,
+          "text": "Stop & emotional reaction (proud)"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+# Secrets & local runtime
+.env
+.env.*
+!.env.example
+*.pid
+*.log
+
+# Python & caches
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Local projects & heavy rendered videos
+projects/
+output/
+.work_*/
+examples/rendered/
+examples/test_e_audio/
+analysis/
+dist/
+*.mp4
+*.mov
+*.mkv

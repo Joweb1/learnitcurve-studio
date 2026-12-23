@@ -1,0 +1,54 @@
+{
+  "project_id": "starter_project",
+  "title": "Starter Hybrid Production Spec",
+  "preset": "preview_landscape",
+  "approved": true,
+  "background_music": true,
+  "music_gain_db": -17.0,
+  "scenes": [
+    {
+      "scene_id": "scene_01_intro",
+      "scene_mode": "cartoon_2d",
+      "duration": 6.0,
+      "environment": "lagos_morning_street",
+      "palette": "lagos_morning",
+      "ambient_bed": "ambient_morning_birds",
+      "ambient_gain_db": -18.0,
+      "transition_in": "fade_from_black",
+      "transition_out": "cross_dissolve",
+      "camera": {
+        "shot_size": "wide",
+        "zoom_start": 1.0,
+        "zoom_end": 1.08,
+        "focus_x_start": 0.45,
+        "focus_x_end": 0.55
+      },
+      "characters": [
+        {
+          "char_id": "tunde_student",
+          "x": 0.28,
+          "ground_y": 0.74,
+          "facing": 1,
+          "actions": [
+            {"type": "walk", "start": 0.5, "end": 4.2, "dx": 280, "emotion": "determined"},
+            {"type": "wave", "start": 4.5, "end": 5.8, "emotion": "happy"}
+          ]
+        }
+      ]
+    },
+    {
+      "scene_id": "scene_02_board",
+      "scene_mode": "whiteboard",
+      "duration": 6.0,
+      "ambient_bed": "ambient_room_tone",
+      "ambient_gain_db": -22.0,
+      "transition_in": "cross_dissolve",
+      "transition_in_dur": 0.5,
+      "transition_out": "fade_to_black",
+      "elements": [
+        {"type": "note", "x": 960, "y": 190, "font_size": 58, "color": "blue", "text": "Key Concept", "appear_at": 0.2, "anim_duration": 0.6},
+        {"type": "math", "x": 960, "y": 460, "font_size": 78, "text": "{green:E} = {blue:m}{orange:c}^2", "appear_at": 1.2, "anim_duration": 0.8}
+      ]
+    }
+  ]
+}

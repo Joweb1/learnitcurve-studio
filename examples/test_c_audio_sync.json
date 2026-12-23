@@ -1,0 +1,88 @@
+{
+  "project_id": "test_c_audio_sync",
+  "title": "Test C \u2014 Event-Locked Audio Synchronization",
+  "preset": "preview_landscape",
+  "approved": true,
+  "background_music": false,
+  "scenes": [
+    {
+      "scene_id": "audio_sync_bus_arrival",
+      "scene_mode": "cartoon_2d",
+      "duration": 8.5,
+      "environment": "lagos_morning_street",
+      "palette": "lagos_morning",
+      "ambient_bed": "ambient_lagos_traffic",
+      "ambient_gain_db": -16.0,
+      "transition_in": "fade_from_black",
+      "transition_out": "fade_to_black",
+      "camera": {
+        "shot_size": "wide",
+        "zoom_start": 1.0,
+        "zoom_end": 1.06
+      },
+      "vehicles": [
+        {
+          "id": "danfo_sync",
+          "kind": "danfo_bus",
+          "start_x": -0.25,
+          "stop_x": 0.64,
+          "ground_y": 0.86,
+          "enter_start": 1.5,
+          "brake_start": 4.2,
+          "stop_time": 5.2,
+          "door_open_time": 5.8,
+          "depart_time": 99.0
+        }
+      ],
+      "characters": [
+        {
+          "char_id": "tunde_student",
+          "x": 0.14,
+          "ground_y": 0.74,
+          "scale": 1.05,
+          "facing": 1,
+          "actions": [
+            {
+              "type": "walk",
+              "start": 0.4,
+              "end": 2.9,
+              "dx": 340,
+              "step_hz": 1.9,
+              "emotion": "determined"
+            },
+            {
+              "type": "wave",
+              "start": 3.1,
+              "end": 4.8,
+              "arm_deg": 122,
+              "emotion": "focused"
+            },
+            {
+              "type": "react",
+              "start": 5.8,
+              "end": 7.8,
+              "emotion": "happy"
+            }
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "start": 0.4,
+          "end": 2.9,
+          "text": "[SFX] Traffic ambience + synced footsteps"
+        },
+        {
+          "start": 3.0,
+          "end": 5.3,
+          "text": "[SFX] Danfo engine approaching & brake screech"
+        },
+        {
+          "start": 5.7,
+          "end": 8.1,
+          "text": "[SFX] Sliding bus door opens cleanly on frame"
+        }
+      ]
+    }
+  ]
+}

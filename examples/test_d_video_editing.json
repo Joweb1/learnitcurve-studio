@@ -1,0 +1,157 @@
+{
+  "project_id": "test_d_video_editing",
+  "title": "Test D \u2014 Multi-Scene Editing & Transitions",
+  "preset": "preview_landscape",
+  "approved": true,
+  "background_music": true,
+  "music_gain_db": -16.0,
+  "scenes": [
+    {
+      "scene_id": "edit_01_night_study",
+      "scene_mode": "cartoon_2d",
+      "duration": 4.5,
+      "environment": "night_study_room",
+      "palette": "night_study",
+      "ambient_bed": "ambient_room_tone",
+      "ambient_gain_db": -19.0,
+      "transition_in": "fade_from_black",
+      "transition_out": "j_cut",
+      "camera": {
+        "shot_size": "medium",
+        "zoom_start": 1.0,
+        "zoom_end": 1.08,
+        "focus_x_start": 0.5,
+        "focus_x_end": 0.5
+      },
+      "characters": [
+        {
+          "char_id": "tunde_student",
+          "x": 0.48,
+          "ground_y": 0.69,
+          "scale": 1.48,
+          "facing": 1,
+          "actions": [
+            {
+              "type": "sit_study",
+              "start": 0.0,
+              "end": 4.5,
+              "emotion": "focused"
+            }
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "start": 0.3,
+          "end": 4.2,
+          "text": "Scene 1 -> J-Cut (morning street sound leads in)"
+        }
+      ]
+    },
+    {
+      "scene_id": "edit_02_morning_street",
+      "scene_mode": "cartoon_2d",
+      "duration": 4.5,
+      "environment": "lagos_morning_street",
+      "palette": "lagos_morning",
+      "ambient_bed": "ambient_lagos_traffic",
+      "ambient_gain_db": -15.5,
+      "transition_in": "j_cut",
+      "audio_lead_sec": 1.0,
+      "transition_out": "hard_cut",
+      "camera": {
+        "shot_size": "wide",
+        "zoom_start": 1.02,
+        "zoom_end": 1.09
+      },
+      "characters": [
+        {
+          "char_id": "tunde_student",
+          "x": 0.25,
+          "ground_y": 0.74,
+          "scale": 1.05,
+          "facing": 1,
+          "actions": [
+            {
+              "type": "walk",
+              "start": 0.2,
+              "end": 4.2,
+              "dx": 420,
+              "emotion": "determined"
+            }
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "start": 0.3,
+          "end": 4.2,
+          "text": "Scene 2 -> Hard Cut to clean whiteboard"
+        }
+      ]
+    },
+    {
+      "scene_id": "edit_03_whiteboard_math",
+      "scene_mode": "whiteboard",
+      "duration": 4.5,
+      "ambient_bed": "ambient_room_tone",
+      "ambient_gain_db": -22.0,
+      "transition_in": "hard_cut",
+      "transition_out": "cross_dissolve",
+      "elements": [
+        {
+          "type": "note",
+          "x": 960,
+          "y": 210,
+          "font_size": 56,
+          "color": "blue",
+          "text": "Change of Subject Recap",
+          "appear_at": 0.1,
+          "anim_duration": 0.55
+        },
+        {
+          "type": "highlight",
+          "x": 620,
+          "y": 440,
+          "w": 680,
+          "h": 170,
+          "fill": "#D1FAE5",
+          "appear_at": 1.4,
+          "anim_duration": 0.4
+        },
+        {
+          "type": "math",
+          "x": 960,
+          "y": 525,
+          "font_size": 76,
+          "text": "{green:a} = frac({blue:v} - {blue:u}, {orange:t})",
+          "appear_at": 1.0,
+          "anim_duration": 0.8
+        }
+      ],
+      "captions": [
+        {
+          "start": 0.3,
+          "end": 4.2,
+          "text": "Scene 3 -> Cross Dissolve into closing"
+        }
+      ]
+    },
+    {
+      "scene_id": "edit_04_closing",
+      "scene_mode": "teacher",
+      "duration": 3.5,
+      "presenter_label": "Ms. Ada \u2014 Teacher Scene Slot",
+      "transition_in": "cross_dissolve",
+      "transition_in_dur": 0.55,
+      "transition_out": "fade_to_black",
+      "captions": [
+        {
+          "start": 0.3,
+          "end": 3.1,
+          "text": "Scene 4: Cross Dissolve + Fade to Black"
+        }
+      ]
+    }
+  ]
+}

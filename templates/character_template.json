@@ -1,0 +1,22 @@
+{
+  "char_id": "tunde_student",
+  "name": "Tunde",
+  "height_px": 340.0,
+  "skin": "#A45E3B",
+  "skin_shadow": "#7E4326",
+  "hair": "#211611",
+  "hairstyle": "coils_short",
+  "shirt": "#F4EEE3",
+  "shirt_accent": "#C96A2B",
+  "pants": "#2F3B4D",
+  "shoes": "#2B211C",
+  "backpack": "#394058",
+  "has_backpack": true,
+  "ink": "#231914",
+  "reference_image": null,
+  "proportions": {
+    "head_scale": 1.0,
+    "torso_width": 1.0,
+    "limb_thickness": 1.0
+  }
+}

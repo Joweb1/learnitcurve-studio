@@ -1,0 +1,374 @@
+{
+  "project_id": "test_e_hybrid_1min_demo",
+  "title": "How Cells Power Every Lagos Morning \u2014 1-Min Hybrid Studio Showcase",
+  "preset": "landscape_1080p",
+  "approved": true,
+  "master_audio": "/home/antigravity/jovibe-video-studio/examples/test_e_audio/test_e_master_voice.wav",
+  "background_music": true,
+  "music_gain_db": -16.0,
+  "global_audio_cues": [
+    {
+      "time_sec": 57.6,
+      "sound_id": "musical_warm_stinger",
+      "gain_db": -10.5,
+      "track": "sfx"
+    }
+  ],
+  "scenes": [
+    {
+      "scene_id": "scene_01_teacher_hook",
+      "scene_mode": "teacher",
+      "duration": 10.0,
+      "presenter_label": "Ms. Ada \u00b7 Teacher Scene Slot (Google Flow Ready)",
+      "ambient_bed": "ambient_room_tone",
+      "ambient_gain_db": -22.0,
+      "transition_in": "fade_from_black",
+      "transition_out": "j_cut",
+      "captions": [
+        {
+          "start": 0.4,
+          "end": 3.5,
+          "text": "Every morning before sunrise, you wake up and prepare."
+        },
+        {
+          "start": 3.7,
+          "end": 7.0,
+          "text": "You pack your bag and step out to face the day."
+        },
+        {
+          "start": 7.2,
+          "end": 9.7,
+          "text": "What truly powers every single step you take?"
+        }
+      ]
+    },
+    {
+      "scene_id": "scene_02_night_study",
+      "scene_mode": "cartoon_2d",
+      "duration": 11.0,
+      "environment": "night_study_room",
+      "palette": "night_study",
+      "ambient_bed": "ambient_room_tone",
+      "ambient_gain_db": -20.0,
+      "transition_in": "j_cut",
+      "audio_lead_sec": 0.7,
+      "transition_out": "cut_on_action",
+      "camera": {
+        "shot_size": "medium",
+        "zoom_start": 1.0,
+        "zoom_end": 1.12,
+        "focus_x_start": 0.5,
+        "focus_x_end": 0.49,
+        "focus_y_start": 0.52,
+        "focus_y_end": 0.48
+      },
+      "audio_cues": [
+        {
+          "time_sec": 2.2,
+          "sound_id": "foley_page_turn",
+          "gain_db": -11.0
+        },
+        {
+          "time_sec": 6.4,
+          "sound_id": "human_soft_sigh",
+          "gain_db": -11.5
+        },
+        {
+          "time_sec": 8.6,
+          "sound_id": "foley_page_turn",
+          "gain_db": -12.0
+        }
+      ],
+      "characters": [
+        {
+          "char_id": "tunde_student",
+          "x": 0.48,
+          "ground_y": 0.69,
+          "scale": 1.48,
+          "facing": 1,
+          "actions": [
+            {
+              "type": "sit_study",
+              "start": 0.0,
+              "end": 6.0,
+              "holding_pencil": true,
+              "emotion": "focused"
+            },
+            {
+              "type": "sit_study",
+              "start": 6.0,
+              "end": 8.2,
+              "holding_pencil": true,
+              "emotion": "tired"
+            },
+            {
+              "type": "sit_study",
+              "start": 8.2,
+              "end": 11.0,
+              "holding_pencil": true,
+              "emotion": "determined"
+            }
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "start": 0.4,
+          "end": 3.8,
+          "text": "Meet Tunde \u2014 studying past midnight under a warm lamp."
+        },
+        {
+          "start": 4.2,
+          "end": 7.4,
+          "text": "Revising his notes carefully for his upcoming exams."
+        },
+        {
+          "start": 7.8,
+          "end": 10.6,
+          "text": "Even when tired, determination keeps him moving forward."
+        }
+      ]
+    },
+    {
+      "scene_id": "scene_03_lagos_bus",
+      "scene_mode": "cartoon_2d",
+      "duration": 14.0,
+      "environment": "lagos_morning_street",
+      "palette": "lagos_morning",
+      "ambient_bed": "ambient_lagos_traffic",
+      "ambient_gain_db": -17.5,
+      "transition_in": "cut_on_action",
+      "transition_out": "zoom_transition",
+      "camera": {
+        "shot_size": "wide",
+        "zoom_start": 1.0,
+        "zoom_end": 1.1,
+        "focus_x_start": 0.44,
+        "focus_x_end": 0.54
+      },
+      "audio_cues": [
+        {
+          "time_sec": 0.5,
+          "sound_id": "ambient_morning_birds",
+          "duration_sec": 4.5,
+          "gain_db": -18.0,
+          "track": "ambient"
+        },
+        {
+          "time_sec": 5.2,
+          "sound_id": "vehicle_horn_short",
+          "gain_db": -13.0
+        }
+      ],
+      "vehicles": [
+        {
+          "id": "danfo_morning",
+          "kind": "danfo_bus",
+          "start_x": -0.25,
+          "stop_x": 0.64,
+          "exit_x": 1.35,
+          "ground_y": 0.87,
+          "enter_start": 3.2,
+          "brake_start": 6.5,
+          "stop_time": 7.6,
+          "door_open_time": 8.2,
+          "depart_time": 99.0
+        }
+      ],
+      "characters": [
+        {
+          "char_id": "tunde_student",
+          "x": 0.14,
+          "ground_y": 0.74,
+          "scale": 1.05,
+          "facing": 1,
+          "actions": [
+            {
+              "type": "walk",
+              "start": 0.4,
+              "end": 4.2,
+              "dx": 340,
+              "step_hz": 1.9,
+              "emotion": "determined"
+            },
+            {
+              "type": "wave",
+              "start": 4.4,
+              "end": 7.2,
+              "arm_deg": 120,
+              "elbow_deg": 36,
+              "emotion": "focused"
+            },
+            {
+              "type": "react",
+              "start": 8.2,
+              "end": 9.8,
+              "emotion": "happy"
+            },
+            {
+              "type": "walk",
+              "start": 9.9,
+              "end": 13.0,
+              "dx": 360,
+              "step_hz": 2.0,
+              "emotion": "proud"
+            }
+          ]
+        }
+      ],
+      "captions": [
+        {
+          "start": 0.5,
+          "end": 4.0,
+          "text": "By morning, Lagos is alive \u2014 Tunde walks to the bus stop."
+        },
+        {
+          "start": 4.3,
+          "end": 8.4,
+          "text": "The yellow Danfo brakes sharply and slides its door open."
+        },
+        {
+          "start": 8.8,
+          "end": 13.5,
+          "text": "Trillions of living cells work nonstop to fuel every stride."
+        }
+      ]
+    },
+    {
+      "scene_id": "scene_04_whiteboard_cell",
+      "scene_mode": "whiteboard",
+      "duration": 16.0,
+      "p5_plate": "/home/antigravity/jovibe-video-studio/assets/brushes/cell_watercolor_wash.png",
+      "ambient_bed": "ambient_room_tone",
+      "ambient_gain_db": -23.0,
+      "transition_in": "zoom_transition",
+      "transition_in_dur": 0.35,
+      "transition_out": "cross_dissolve",
+      "elements": [
+        {
+          "type": "note",
+          "x": 960,
+          "y": 110,
+          "font_size": 60,
+          "color": "ink",
+          "text": "Inside Every Living Cell",
+          "appear_at": 0.2,
+          "anim_duration": 0.7
+        },
+        {
+          "type": "diagram_cell",
+          "cx": 610,
+          "cy": 465,
+          "rx": 310,
+          "ry": 210,
+          "appear_at": 1.2,
+          "anim_duration": 3.2
+        },
+        {
+          "type": "arrow",
+          "x1": 940,
+          "y1": 370,
+          "x2": 665,
+          "y2": 430,
+          "color": "purple",
+          "width": 4.5,
+          "appear_at": 4.4,
+          "anim_duration": 0.55
+        },
+        {
+          "type": "note",
+          "x": 960,
+          "y": 365,
+          "align": "left",
+          "font_size": 44,
+          "color": "purple",
+          "text": "Nucleus: Control Centre",
+          "appear_at": 4.6,
+          "anim_duration": 0.75
+        },
+        {
+          "type": "arrow",
+          "x1": 940,
+          "y1": 525,
+          "x2": 790,
+          "y2": 535,
+          "color": "orange",
+          "width": 4.5,
+          "appear_at": 6.2,
+          "anim_duration": 0.55
+        },
+        {
+          "type": "note",
+          "x": 960,
+          "y": 520,
+          "align": "left",
+          "font_size": 44,
+          "color": "orange",
+          "text": "Mitochondria: Powerhouse",
+          "appear_at": 6.4,
+          "anim_duration": 0.8
+        },
+        {
+          "type": "highlight",
+          "x": 270,
+          "y": 715,
+          "w": 1380,
+          "h": 122,
+          "radius": 22,
+          "fill": "#D1FAE5",
+          "appear_at": 9.3,
+          "anim_duration": 0.55
+        },
+        {
+          "type": "math",
+          "x": 960,
+          "y": 776,
+          "font_size": 56,
+          "text": "{blue:Glucose} + {blue:O_2}  \u2192  CO_2 + H_2O + {green:ATP Energy}",
+          "appear_at": 9.1,
+          "anim_duration": 1.4
+        }
+      ],
+      "captions": [
+        {
+          "start": 0.4,
+          "end": 3.6,
+          "text": "Let's zoom onto the whiteboard to see inside a cell."
+        },
+        {
+          "start": 4.0,
+          "end": 8.6,
+          "text": "The nucleus directs operations while mitochondria generate power."
+        },
+        {
+          "start": 9.2,
+          "end": 15.2,
+          "text": "Glucose + Oxygen \u2192 Carbon Dioxide + Water + ATP Energy!"
+        }
+      ]
+    },
+    {
+      "scene_id": "scene_05_teacher_recap",
+      "scene_mode": "teacher",
+      "duration": 9.0,
+      "presenter_label": "Ms. Ada \u00b7 Teacher Recap Slot (Google Flow Ready)",
+      "ambient_bed": "ambient_room_tone",
+      "ambient_gain_db": -22.0,
+      "transition_in": "cross_dissolve",
+      "transition_in_dur": 0.5,
+      "transition_out": "fade_to_black",
+      "captions": [
+        {
+          "start": 0.4,
+          "end": 4.4,
+          "text": "From late-night study to catching the bus, biology powers you."
+        },
+        {
+          "start": 4.8,
+          "end": 8.6,
+          "text": "Welcome to Jovibe Video Studio \u2014 let's create!"
+        }
+      ]
+    }
+  ]
+}

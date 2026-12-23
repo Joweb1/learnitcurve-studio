@@ -1,0 +1,14 @@
+{
+  "name": "learnitcurve-studio",
+  "description": "Learnitcurve Studio — Reusable AI educational video production & content development studio enforcing the LearnItCurve Content Creation Standard (5–10 min lessons, ~40 scenes, 5 Google Flow teacher clips, JAMB/WAEC/NECO past questions, clean whiteboard + silent learning pauses, selective 2D cartoon story animation, local Web Studio UI, 13 transitions, and -14 LUFS audio mastering).",
+  "version": "1.0.0",
+  "author": {
+    "name": "Joweb1",
+    "url": "https://github.com/Joweb1"
+  },
+  "homepage": "https://github.com/Joweb1/learnitcurve-studio",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Joweb1/learnitcurve-studio.git"
+  }
+}

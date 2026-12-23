@@ -1,0 +1,73 @@
+{
+  "project_id": "sample_hybrid_lesson",
+  "title": "Hybrid 3-Mode Lesson Template",
+  "aspect_ratio": "16:9",
+  "fps": 24,
+  "approved": false,
+  "creative_notes": "Combines Teacher clip (Google Flow / Veo), 2D Hand-Drawn Animation, and Clean Plain Whiteboard.",
+  "shots": [
+    {
+      "shot_id": "shot_01_teacher",
+      "duration": 10.0,
+      "scene_mode": "teacher",
+      "location": "Warm Educator Studio",
+      "time_of_day": "morning",
+      "camera_angle": "eye_level",
+      "shot_size": "medium",
+      "character_position": "center",
+      "character_action": "welcomes viewer and sets up the core story",
+      "facial_expression": "happy",
+      "emotional_intention": "warmth and engagement",
+      "background_movement": "subtle studio depth",
+      "props": ["desk", "notebook"],
+      "lighting": "soft warm key light",
+      "transition_in": "fade_from_black",
+      "transition_out": "j_cut",
+      "audio_cues": [],
+      "dialogue_excerpt": "Have you ever wondered why our daily energy works just like a tiny living city?",
+      "teacher_flow_prompt": "Warm Nigerian female teacher speaking enthusiastically in a softly lit modern classroom studio, eye-level medium shot, natural gestures."
+    },
+    {
+      "shot_id": "shot_02_animation",
+      "duration": 10.0,
+      "scene_mode": "cartoon_2d",
+      "location": "Lagos Morning Bus Stop",
+      "time_of_day": "morning",
+      "camera_angle": "eye_level",
+      "shot_size": "wide",
+      "character_position": "left_walking_right",
+      "character_action": "walks to bus stop, waves as Danfo bus brakes and door opens",
+      "facial_expression": "determined",
+      "emotional_intention": "grounded everyday resilience",
+      "background_movement": "drifting clouds, swaying trees, approaching yellow Danfo bus",
+      "props": ["backpack", "bus_stop_sign", "danfo_bus"],
+      "lighting": "golden morning sun",
+      "transition_in": "j_cut",
+      "transition_out": "whip_pan",
+      "audio_cues": [
+        {"time_sec": 0.0, "sound_id": "ambient_lagos_traffic", "gain_db": -16.0}
+      ],
+      "dialogue_excerpt": "Every morning Tunde walks out into Lagos traffic, powered by millions of tiny engines inside his body."
+    },
+    {
+      "shot_id": "shot_03_whiteboard",
+      "duration": 10.0,
+      "scene_mode": "whiteboard",
+      "location": "Clean Plain Whiteboard",
+      "time_of_day": "neutral",
+      "camera_angle": "straight_on",
+      "shot_size": "static",
+      "character_position": "none",
+      "character_action": "progressive diagram draw-on with marker cursor and stationary hold",
+      "facial_expression": "neutral",
+      "emotional_intention": "clarity and comprehension",
+      "background_movement": "none (100% stationary canvas)",
+      "props": ["marker_cursor"],
+      "lighting": "even bright whiteboard paper",
+      "transition_in": "whip_pan",
+      "transition_out": "fade_to_black",
+      "audio_cues": [],
+      "dialogue_excerpt": "Inside every cell, mitochondria convert fuel into ATP energy."
+    }
+  ]
+}

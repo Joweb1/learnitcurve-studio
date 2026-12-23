@@ -1,0 +1,74 @@
+{
+  "project_id": "test_b_environment_animation",
+  "title": "Test B \u2014 Layered Lagos Street & Moving Vehicle",
+  "preset": "preview_landscape",
+  "approved": true,
+  "background_music": false,
+  "scenes": [
+    {
+      "scene_id": "env_lagos_bus_stop",
+      "scene_mode": "cartoon_2d",
+      "duration": 8.0,
+      "environment": "lagos_morning_street",
+      "palette": "lagos_morning",
+      "ambient_bed": "ambient_lagos_traffic",
+      "ambient_gain_db": -15.0,
+      "transition_in": "fade_from_black",
+      "transition_out": "fade_to_black",
+      "camera": {
+        "shot_size": "wide",
+        "zoom_start": 1.0,
+        "zoom_end": 1.09,
+        "focus_x_start": 0.45,
+        "focus_x_end": 0.54
+      },
+      "vehicles": [
+        {
+          "id": "danfo_01",
+          "kind": "danfo_bus",
+          "start_x": -0.22,
+          "stop_x": 0.62,
+          "exit_x": 1.35,
+          "ground_y": 0.86,
+          "enter_start": 0.6,
+          "brake_start": 3.4,
+          "stop_time": 4.5,
+          "door_open_time": 5.0,
+          "depart_time": 99.0
+        }
+      ],
+      "characters": [
+        {
+          "char_id": "amara_student",
+          "x": 0.28,
+          "ground_y": 0.74,
+          "scale": 1.05,
+          "facing": 1,
+          "actions": [
+            {
+              "type": "stand",
+              "start": 0.0,
+              "end": 1.5,
+              "emotion": "focused"
+            },
+            {
+              "type": "wave",
+              "start": 1.8,
+              "end": 3.8,
+              "arm_deg": 118,
+              "elbow_deg": 34,
+              "emotion": "determined"
+            },
+            {
+              "type": "walk",
+              "start": 4.7,
+              "end": 6.8,
+              "dx": 320,
+              "emotion": "happy"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

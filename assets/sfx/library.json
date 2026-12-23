@@ -1,0 +1,441 @@
+{
+  "library_version": "1.0.0",
+  "sample_rate": 44100,
+  "categories": [
+    "ambient",
+    "foley",
+    "human",
+    "impact",
+    "musical",
+    "riser",
+    "ui",
+    "vehicle",
+    "whoosh"
+  ],
+  "asset_count": 23,
+  "assets": [
+    {
+      "id": "ambient_lagos_traffic",
+      "name": "Ambient Lagos Traffic",
+      "category": "ambient",
+      "description": "Warm distant city road ambience and soft traffic hum",
+      "duration_sec": 8.0,
+      "format": "wav_pcm_s16le_44100_mono",
+      "file": "ambient_lagos_traffic.wav",
+      "source": "Jovibe Video Studio Procedural Audio Synthesizer (local NumPy/SciPy)",
+      "licence": "CC0-1.0 (Original self-synthesized asset, unrestricted commercial & personal use)",
+      "attribution": "None required",
+      "tags": [
+        "traffic",
+        "street",
+        "city",
+        "lagos"
+      ],
+      "intended_use": "Establish outdoor street/bus-stop location beneath action"
+    },
+    {
+      "id": "ambient_room_tone",
+      "name": "Ambient Room Tone",
+      "category": "ambient",
+      "description": "Quiet warm interior room tone for study and classroom scenes",
+      "duration_sec": 6.0,
+      "format": "wav_pcm_s16le_44100_mono",
+      "file": "ambient_room_tone.wav",
+      "source": "Jovibe Video Studio Procedural Audio Synthesizer (local NumPy/SciPy)",
+      "licence": "CC0-1.0 (Original self-synthesized asset, unrestricted commercial & personal use)",
+      "attribution": "None required",
+      "tags": [
+        "room",
+        "study",
+        "interior",
+        "quiet"
+      ],
+      "intended_use": "Prevent sterile dead silence during indoor/whiteboard pauses"
+    },
+    {
+      "id": "ambient_soft_wind",
+      "name": "Ambient Soft Wind",
+      "category": "ambient",
+      "description": "Gentle outdoor breeze swaying foliage",
+      "duration_sec": 6.0,
+      "format": "wav_pcm_s16le_44100_mono",
+      "file": "ambient_soft_wind.wav",
+      "source": "Jovibe Video Studio Procedural Audio Synthesizer (local NumPy/SciPy)",
+      "licence": "CC0-1.0 (Original self-synthesized asset, unrestricted commercial & personal use)",
+      "attribution": "None required",
+      "tags": [
+        "wind",
+        "trees",
+        "morning",
+        "campus"
+      ],
+      "intended_use": "Layer with outdoor character walking scenes"
+    },
+    {
+      "id": "ambient_morning_birds",
+      "name": "Ambient Morning Birds",
+      "category": "ambient",
+      "description": "Soft distant morning bird chirps",
+      "duration_sec": 6.0,
+      "format": "wav_pcm_s16le_44100_mono",
+      "file": "ambient_morning_birds.wav",
+      "source": "Jovibe Video Studio Procedural Audio Synthesizer (local NumPy/SciPy)",
+      "licence": "CC0-1.0 (Original self-synthesized asset, unrestricted commercial & personal use)",
+      "attribution": "None required",
+      "tags": [
+        "birds",
+        "morning",
+        "campus"
+      ],
+      "intended_use": "Establish early morning atmosphere"
+    },
+    {
+      "id": "foley_footstep_soft",
+      "name": "Foley Footstep Soft",
+      "category": "foley",
+      "description": "Grounded sneaker/shoe footstep on pavement",
+      "duration_sec": 0.16,
+      "format": "wav_pcm_s16le_44100_mono",
+      "file": "foley_footstep_soft.wav",
+      "source": "Jovibe Video Studio Procedural Audio Synthesizer (local NumPy/SciPy)",
+      "licence": "CC0-1.0 (Original self-synthesized asset, unrestricted commercial & personal use)",
+      "attribution": "None required",
+      "tags": [
+        "footstep",
+        "walk",
+        "pavement"
+      ],
+      "intended_use": "Attach directly to character walk contact frames"
+    },
+    {
+      "id": "foley_footstep_gravel",
+      "name": "Foley Footstep Gravel",
+      "category": "foley",
+      "description": "Textured gritty footstep on roadside ground",
+      "duration_sec": 0.18,
+      "format": "wav_pcm_s16le_44100_mono",
+      "file": "foley_footstep_gravel.wav",
+      "source": "Jovibe Video Studio Procedural Audio Synthesizer (local NumPy/SciPy)",
+      "licence": "CC0-1.0 (Original self-synthesized asset, unrestricted commercial & personal use)",
+      "attribution": "None required",
+      "tags": [
+        "footstep",
+        "gravel",
+        "walk"
+      ],
+      "intended_use": "Alternate with soft footstep for natural left/right cadence"
+    },
+    {
+      "id": "foley_page_turn",
+      "name": "Foley Page Turn",
+      "category": "foley",
+      "description": "Notebook paper page turn rustle",
+      "duration_sec": 0.32,
+      "format": "wav_pcm_s16le_44100_mono",
+      "file": "foley_page_turn.wav",
+      "source": "Jovibe Video Studio Procedural Audio Synthesizer (local NumPy/SciPy)",
+      "licence": "CC0-1.0 (Original self-synthesized asset, unrestricted commercial & personal use)",
+      "attribution": "None required",
+      "tags": [
+        "paper",
+        "notebook",
+        "study"
+      ],
+      "intended_use": "Sync with study scene page flips"
+    },
+    {
+      "id": "foley_coins_clink",
+      "name": "Foley Coins Clink",
+      "category": "foley",
+      "description": "Metallic coin clink in hand",
+      "duration_sec": 0.26,
+      "format": "wav_pcm_s16le_44100_mono",
+      "file": "foley_coins_clink.wav",
+      "source": "Jovibe Video Studio Procedural Audio Synthesizer (local NumPy/SciPy)",
+      "licence": "CC0-1.0 (Original self-synthesized asset, unrestricted commercial & personal use)",
+      "attribution": "None required",
+      "tags": [
+        "coins",
+        "money",
+        "student"
+      ],
+      "intended_use": "Sync with hand counting coins"
+    },
+    {
+      "id": "foley_marker_scribble",
+      "name": "Foley Marker Scribble",
+      "category": "foley",
+      "description": "Dry-erase whiteboard marker writing stroke",
+      "duration_sec": 0.45,
+      "format": "wav_pcm_s16le_44100_mono",
+      "file": "foley_marker_scribble.wav",
+      "source": "Jovibe Video Studio Procedural Audio Synthesizer (local NumPy/SciPy)",
+      "licence": "CC0-1.0 (Original self-synthesized asset, unrestricted commercial & personal use)",
+      "attribution": "None required",
+      "tags": [
+        "marker",
+        "whiteboard",
+        "draw"
+      ],
+      "intended_use": "Sync with whiteboard write-on and diagram strokes"
+    },
+    {
+      "id": "foley_bag_zip",
+      "name": "Foley Bag Zip",
+      "category": "foley",
+      "description": "Backpack zipper pull",
+      "duration_sec": 0.3,
+      "format": "wav_pcm_s16le_44100_mono",
+      "file": "foley_bag_zip.wav",
+      "source": "Jovibe Video Studio Procedural Audio Synthesizer (local NumPy/SciPy)",
+      "licence": "CC0-1.0 (Original self-synthesized asset, unrestricted commercial & personal use)",
+      "attribution": "None required",
+      "tags": [
+        "backpack",
+        "zip",
+        "prep"
+      ],
+      "intended_use": "Sync with student packing bag"
+    },
+    {
+      "id": "whoosh_whip_pan",
+      "name": "Whoosh Whip Pan",
+      "category": "whoosh",
+      "description": "Crisp kinetic whip-pan swoosh",
+      "duration_sec": 0.38,
+      "format": "wav_pcm_s16le_44100_mono",
+      "file": "whoosh_whip_pan.wav",
+      "source": "Jovibe Video Studio Procedural Audio Synthesizer (local NumPy/SciPy)",
+      "licence": "CC0-1.0 (Original self-synthesized asset, unrestricted commercial & personal use)",
+      "attribution": "None required",
+      "tags": [
+        "whoosh",
+        "whip",
+        "transition"
+      ],
+      "intended_use": "Accent whip pan or rapid scene switch"
+    },
+    {
+      "id": "whoosh_soft_transition",
+      "name": "Whoosh Soft Transition",
+      "category": "whoosh",
+      "description": "Smooth airy transition whoosh",
+      "duration_sec": 0.55,
+      "format": "wav_pcm_s16le_44100_mono",
+      "file": "whoosh_soft_transition.wav",
+      "source": "Jovibe Video Studio Procedural Audio Synthesizer (local NumPy/SciPy)",
+      "licence": "CC0-1.0 (Original self-synthesized asset, unrestricted commercial & personal use)",
+      "attribution": "None required",
+      "tags": [
+        "whoosh",
+        "wipe",
+        "zoom"
+      ],
+      "intended_use": "Pair with wipe or zoom transition"
+    },
+    {
+      "id": "riser_tension_build",
+      "name": "Riser Tension Build",
+      "category": "riser",
+      "description": "Smooth cinematic pitch-and-air tension riser",
+      "duration_sec": 1.6,
+      "format": "wav_pcm_s16le_44100_mono",
+      "file": "riser_tension_build.wav",
+      "source": "Jovibe Video Studio Procedural Audio Synthesizer (local NumPy/SciPy)",
+      "licence": "CC0-1.0 (Original self-synthesized asset, unrestricted commercial & personal use)",
+      "attribution": "None required",
+      "tags": [
+        "riser",
+        "build",
+        "reveal"
+      ],
+      "intended_use": "Lead into major reveal or beat drop"
+    },
+    {
+      "id": "impact_cinematic_thump",
+      "name": "Impact Cinematic Thump",
+      "category": "impact",
+      "description": "Warm low-end cinematic sub thump",
+      "duration_sec": 0.75,
+      "format": "wav_pcm_s16le_44100_mono",
+      "file": "impact_cinematic_thump.wav",
+      "source": "Jovibe Video Studio Procedural Audio Synthesizer (local NumPy/SciPy)",
+      "licence": "CC0-1.0 (Original self-synthesized asset, unrestricted commercial & personal use)",
+      "attribution": "None required",
+      "tags": [
+        "impact",
+        "boom",
+        "smash_cut"
+      ],
+      "intended_use": "Accent smash cuts and dramatic title reveals"
+    },
+    {
+      "id": "ui_clean_click",
+      "name": "Ui Clean Click",
+      "category": "ui",
+      "description": "Subtle tactile UI click",
+      "duration_sec": 0.08,
+      "format": "wav_pcm_s16le_44100_mono",
+      "file": "ui_clean_click.wav",
+      "source": "Jovibe Video Studio Procedural Audio Synthesizer (local NumPy/SciPy)",
+      "licence": "CC0-1.0 (Original self-synthesized asset, unrestricted commercial & personal use)",
+      "attribution": "None required",
+      "tags": [
+        "ui",
+        "click",
+        "tap"
+      ],
+      "intended_use": "Button press or diagram step"
+    },
+    {
+      "id": "ui_soft_chime",
+      "name": "Ui Soft Chime",
+      "category": "ui",
+      "description": "Warm harmonic bell chime for answers and highlights",
+      "duration_sec": 0.45,
+      "format": "wav_pcm_s16le_44100_mono",
+      "file": "ui_soft_chime.wav",
+      "source": "Jovibe Video Studio Procedural Audio Synthesizer (local NumPy/SciPy)",
+      "licence": "CC0-1.0 (Original self-synthesized asset, unrestricted commercial & personal use)",
+      "attribution": "None required",
+      "tags": [
+        "ui",
+        "chime",
+        "highlight",
+        "answer"
+      ],
+      "intended_use": "Sync with green answer highlight or key takeaway"
+    },
+    {
+      "id": "vehicle_engine_approach",
+      "name": "Vehicle Engine Approach",
+      "category": "vehicle",
+      "description": "Commuter bus/vehicle engine approaching and slowing to a stop",
+      "duration_sec": 3.4,
+      "format": "wav_pcm_s16le_44100_mono",
+      "file": "vehicle_engine_approach.wav",
+      "source": "Jovibe Video Studio Procedural Audio Synthesizer (local NumPy/SciPy)",
+      "licence": "CC0-1.0 (Original self-synthesized asset, unrestricted commercial & personal use)",
+      "attribution": "None required",
+      "tags": [
+        "vehicle",
+        "bus",
+        "engine",
+        "approach"
+      ],
+      "intended_use": "Sync with vehicle entering frame toward bus stop"
+    },
+    {
+      "id": "vehicle_brake_screech",
+      "name": "Vehicle Brake Screech",
+      "category": "vehicle",
+      "description": "Bus air-brake hiss and soft tire squeal stopping",
+      "duration_sec": 0.95,
+      "format": "wav_pcm_s16le_44100_mono",
+      "file": "vehicle_brake_screech.wav",
+      "source": "Jovibe Video Studio Procedural Audio Synthesizer (local NumPy/SciPy)",
+      "licence": "CC0-1.0 (Original self-synthesized asset, unrestricted commercial & personal use)",
+      "attribution": "None required",
+      "tags": [
+        "vehicle",
+        "brake",
+        "stop",
+        "bus"
+      ],
+      "intended_use": "Sync with vehicle brake lights and final deceleration"
+    },
+    {
+      "id": "vehicle_door_open",
+      "name": "Vehicle Door Open",
+      "category": "vehicle",
+      "description": "Commuter bus sliding door roll and latch",
+      "duration_sec": 0.62,
+      "format": "wav_pcm_s16le_44100_mono",
+      "file": "vehicle_door_open.wav",
+      "source": "Jovibe Video Studio Procedural Audio Synthesizer (local NumPy/SciPy)",
+      "licence": "CC0-1.0 (Original self-synthesized asset, unrestricted commercial & personal use)",
+      "attribution": "None required",
+      "tags": [
+        "vehicle",
+        "door",
+        "bus",
+        "foley"
+      ],
+      "intended_use": "Sync with bus sliding door opening at stop"
+    },
+    {
+      "id": "vehicle_horn_short",
+      "name": "Vehicle Horn Short",
+      "category": "vehicle",
+      "description": "Brief friendly two-tone commuter horn",
+      "duration_sec": 0.42,
+      "format": "wav_pcm_s16le_44100_mono",
+      "file": "vehicle_horn_short.wav",
+      "source": "Jovibe Video Studio Procedural Audio Synthesizer (local NumPy/SciPy)",
+      "licence": "CC0-1.0 (Original self-synthesized asset, unrestricted commercial & personal use)",
+      "attribution": "None required",
+      "tags": [
+        "vehicle",
+        "horn",
+        "traffic"
+      ],
+      "intended_use": "Occasional Lagos traffic punctuation"
+    },
+    {
+      "id": "vehicle_engine_depart",
+      "name": "Vehicle Engine Depart",
+      "category": "vehicle",
+      "description": "Vehicle accelerating away into distance",
+      "duration_sec": 2.6,
+      "format": "wav_pcm_s16le_44100_mono",
+      "file": "vehicle_engine_depart.wav",
+      "source": "Jovibe Video Studio Procedural Audio Synthesizer (local NumPy/SciPy)",
+      "licence": "CC0-1.0 (Original self-synthesized asset, unrestricted commercial & personal use)",
+      "attribution": "None required",
+      "tags": [
+        "vehicle",
+        "depart",
+        "bus"
+      ],
+      "intended_use": "Sync with vehicle exiting frame"
+    },
+    {
+      "id": "human_soft_sigh",
+      "name": "Human Soft Sigh",
+      "category": "human",
+      "description": "Gentle tired/relieved exhale sigh",
+      "duration_sec": 0.68,
+      "format": "wav_pcm_s16le_44100_mono",
+      "file": "human_soft_sigh.wav",
+      "source": "Jovibe Video Studio Procedural Audio Synthesizer (local NumPy/SciPy)",
+      "licence": "CC0-1.0 (Original self-synthesized asset, unrestricted commercial & personal use)",
+      "attribution": "None required",
+      "tags": [
+        "human",
+        "sigh",
+        "breath",
+        "emotion"
+      ],
+      "intended_use": "Pair with emotional reaction or tired study beat"
+    },
+    {
+      "id": "musical_warm_stinger",
+      "name": "Musical Warm Stinger",
+      "category": "musical",
+      "description": "Warm uplifting acoustic-pad chord accent",
+      "duration_sec": 1.2,
+      "format": "wav_pcm_s16le_44100_mono",
+      "file": "musical_warm_stinger.wav",
+      "source": "Jovibe Video Studio Procedural Audio Synthesizer (local NumPy/SciPy)",
+      "licence": "CC0-1.0 (Original self-synthesized asset, unrestricted commercial & personal use)",
+      "attribution": "None required",
+      "tags": [
+        "music",
+        "stinger",
+        "reveal",
+        "outro"
+      ],
+      "intended_use": "Mark chapter arrival or hopeful ending beat"
+    }
+  ]
+}
