@@ -64,13 +64,16 @@ def blend_colors(c1: str | tuple[int, ...], c2: str | tuple[int, ...], t: float,
 FONT_CANDIDATES = {
     "hand_bold": [
         FONTS_DIR / "Kalam-Bold.ttf",
-        FONTS_DIR / "Caveat.ttf",
+        Path("/usr/local/share/fonts/learnitcurve/Kalam-Bold.ttf"),
+        Path("/usr/share/fonts/truetype/comic-neue/ComicNeue-Bold.ttf"),
+        FONTS_DIR / "PatrickHand-Regular.ttf",
         Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"),
     ],
     "hand_regular": [
         FONTS_DIR / "PatrickHand-Regular.ttf",
         FONTS_DIR / "Kalam-Regular.ttf",
         FONTS_DIR / "ShortStack-Regular.ttf",
+        Path("/usr/share/fonts/truetype/comic-neue/ComicNeue-Regular.ttf"),
         Path("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"),
     ],
     "clean": [
@@ -79,8 +82,10 @@ FONT_CANDIDATES = {
         Path("/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"),
     ],
     "symbol": [
-        Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"),
         Path("/data/data/com.termux/files/usr/share/fonts/TTF/DejaVuSans-Bold.ttf"),
+        Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"),
+        Path("/usr/share/fonts/truetype/dejavu/DejaVuMathTeXGyre.ttf"),
+        Path("/data/data/com.termux/files/usr/share/fonts/TTF/DejaVuMathTeXGyre.ttf"),
         Path("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"),
     ],
 }

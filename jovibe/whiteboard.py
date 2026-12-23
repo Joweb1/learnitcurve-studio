@@ -161,7 +161,7 @@ class WhiteboardSceneRenderer:
         """
         return []
 
-    SYMBOL_CHARS = set("→←⇄−×÷≠≤≥±√∴∞≈∑∏∫πθΔ")
+    SYMBOL_CHARS = set("−×÷≠≤≥±√∴∞≈∑∏∫πθΔ°·✓✗✔✘→←⇄•")
 
     def _split_symbol_runs(self, text: str) -> list[tuple[str, bool]]:
         runs: list[tuple[str, bool]] = []
@@ -292,7 +292,7 @@ class WhiteboardSceneRenderer:
                     d.rounded_rectangle((x, y, x + w_el, y + h_el), radius=rad, fill=fill)
                 img.alpha_composite(layer)
 
-            elif et in {"math", "note"}:
+            elif et in {"math", "note", "text"}:
                 is_math = et == "math"
                 role = "hand_bold" if is_math else "hand_regular"
                 fsize = max(14, int(round(float(el.get("font_size", 62 if is_math else 44)) * sc)))
