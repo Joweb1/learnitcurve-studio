@@ -24,9 +24,9 @@ Saved automatically alongside every export as `<output>.timeline.json`.
 
 ## 2. Constant-Memory Two-Stage Assembly (Termux / Low-RAM Safe)
 
-A 10-minute lesson may contain 25–40 scenes. Feeding all 40 scenes into a single FFmpeg `filter_complex` graph exhausts RAM on Android/Termux. Jovibe avoids this via **pairwise constant-memory assembly**:
+A multi-scene lesson up to 10 minutes may contain many scenes depending on topic depth. Feeding dozens of scenes into a single FFmpeg `filter_complex` graph exhausts RAM on low-RAM VPS hosts or Android/Termux. LearnItCurve Studio avoids this via **pairwise constant-memory assembly**:
 
-1. Every scene renders independently to a normalized `H.264 / yuv420p / -an` intermediate segment (`work_dir/seg_XX.mp4`).
+1. Every scene renders independently to a normalized `H.264 / yuv420p / -an` intermediate segment (`work_dir/seg_XX.mp4`), enabling automatic `--resume` recovery if interrupted.
 2. Adjacent **hard cuts** join via FFmpeg's `concat` demuxer with `-c:v copy` (zero re-encoding, `<60 MB` RAM).
 3. Pairs joined by visual transitions (`cross_dissolve`, `whip_pan`, `wipe`, `zoom_transition`, `iris`, `fade_to_black`) invoke FFmpeg `xfade` on **only two clips at a time**, keeping peak memory low and predictable.
 4. Mastered audio (`master_mix_final.wav`) muxes in a single final `-c:v copy -c:a aac -movflags +faststart` pass.
@@ -63,12 +63,12 @@ ed.overlay_image("work/broll_norm.mp4", "images/callout.png", "work/broll_ov.mp4
 
 | Preset Name | Resolution | Aspect | FPS | Use Case |
 |---|---|---|---|---|
-| `preview_landscape` | `640x360` | `16:9` | `15` | **Default fast dev preview** |
-| `preview_vertical` | `540x960` | `9:16` | `15` | Fast vertical preview |
-| `preview_square` | `540x540` | `1:1` | `15` | Fast square preview |
-| `landscape_1080p` | `1920x1080` | `16:9` | `24` (or `--fps 30`) | Final YouTube / desktop export |
-| `landscape_720p_lowram` | `1280x720` | `16:9` | `24` (or `--fps 30`) | Final Termux / low-RAM export |
+| `landscape_1080p` | `1920x1080` | `16:9` | `24` (or `--fps 30`) | **Default final YouTube / LearnItCurve export** |
+| `landscape_720p_lowram` | `1280x720` | `16:9` | `24` (or `--fps 30`) | Final low-RAM VPS / ARM64 / Termux export |
 | `vertical_social` | `1080x1920` | `9:16` | `24` (or `--fps 30`) | Reels / Shorts / TikTok |
 | `square_social` | `1080x1080` | `1:1` | `24` (or `--fps 30`) | Feed / LinkedIn square |
+| `preview_landscape` | `640x360` | `16:9` | `15` | Optional fast diagnostic draft (not mandatory) |
+| `preview_vertical` | `540x960` | `9:16` | `15` | Optional fast vertical diagnostic draft |
+| `preview_square` | `540x540` | `1:1` | `15` | Optional fast square diagnostic draft |
 
 > **Never upscale poor animation:** Always re-render from source specs at the target preset (`supersample: 2` on 1080p presets) rather than upscaling a `640x360` preview MP4.

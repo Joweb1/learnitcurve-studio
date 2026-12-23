@@ -163,7 +163,13 @@ def load_export_presets() -> dict[str, Any]:
 
 def get_export_preset(preset_name: str | None = None) -> dict[str, Any]:
     data = load_export_presets()
-    name = preset_name or os.environ.get("JOVIBE_DEFAULT_PRESET") or data.get("default_dev_preset", "preview_landscape")
+    name = (
+        preset_name
+        or os.environ.get("JOVIBE_DEFAULT_PRESET")
+        or data.get("default_preset")
+        or data.get("default_dev_preset")
+        or "landscape_1080p"
+    )
     presets = data.get("presets", {})
     if name not in presets:
         raise ConfigValidationError(

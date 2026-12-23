@@ -1,53 +1,48 @@
-# Storyboard & Shot Planning Guide — Jovibe Video Studio
+# Storyboard & Dynamic Shot Planning Guide — LearnItCurve Studio
 
-Never jump directly from a story idea to rendering full-resolution video. Plan every shot in `script/storyboard.json` first and review `script/storyboard.md` before final encoding.
+In **Mode B (Video Planning)**, convert the approved Mode A lesson content into `script/storyboard.json` and export a readable Markdown review table (`script/storyboard.md`) via `Storyboard.to_markdown()` before any Mode C video production begins.
 
 ---
 
-## 1. Required Shot Metadata (`jovibe/storyboard.py`)
+## 1. Dynamic Scene Planning & Strict 10-Minute Ceiling
 
-Every shot entry records **16 structured production fields**:
+- **Dynamic Scene Count:** Determine the exact number of scenes naturally from the lesson's explanations, examples, and visual shifts. Never force an artificial fixed scene count.
+- **Duration Policy:** Total storyboard duration must **never exceed `600.0` seconds (10 minutes)** (`MAX_VIDEO_DURATION_SEC`). There is **no fixed minimum**—short lessons stay concise (e.g., 30s, 3 min, 4 min) and never pad out time. If a topic requires more than 10 minutes to teach well, recommend splitting it into separate subtopics.
+- **Narration Consistency:** Every scene's `dialogue_excerpt` (assigned narration) must match the continuous `master_narration` cleanly, verified by `Storyboard.validate()`.
+
+---
+
+## 2. Structured Shot Fields (`jovibe/storyboard.py`)
+
+Each `ShotPlan` records full production intent:
 
 | Field | Example | Purpose |
 |---|---|---|
-| `shot_id` | `"shot_02_bus_stop"` | Unique stable identifier |
-| `duration` | `8.5` | Planned duration in seconds |
-| `scene_mode` | `"cartoon_2d"` / `"whiteboard"` / `"teacher"` | Selects studio engine |
-| `location` | `"Lagos Morning Bus Stop"` | Environment anchor |
-| `time_of_day` | `"morning"` / `"night"` | Palette & sky lighting |
-| `camera_angle` | `"eye_level"` / `"low_angle"` / `"straight_on"` | Psychological power/framing |
-| `shot_size` | `"wide"`, `"medium"`, `"close_up"`, `"extreme_close_up"`, `"over_the_shoulder"`, `"establishing"`, `"insert"`, `"tracking"` | Controls camera zoom & emotional intimacy |
-| `character_position` | `"left_third_walking_right"` | Screen direction & rule-of-thirds staging |
-| `character_action` | `"walks to stop, raises hand to flag Danfo bus"` | Concrete physical acting verb |
-| `facial_expression` | `"determined"` | Visual emotional anchor |
-| `emotional_intention` | `"quiet perseverance despite early-morning rush"` | Guides pacing, music & shot choice |
-| `background_movement` | `"drifting clouds, swaying trees, approaching yellow bus"` | Ensures living frame |
-| `props` | `["backpack", "bus_stop_sign", "danfo_bus"]` | Grounded physical world details |
-| `lighting` | `"golden morning backlight"` | Mood & contrast |
-| `transition_in` / `transition_out` | `"j_cut"` -> `"whip_pan"` | Editorial continuity |
-| `audio_cues` | `[{"time_sec": 0.0, "sound_id": "ambient_lagos_traffic"}]` | Sound-design plan |
+| `shot_id` | `"scene_02_substitution"` | Unique stable identifier |
+| `duration` | `8.5` | Planned duration in seconds (`> 0.1s`) |
+| `scene_mode` | `"whiteboard"` / `"teacher"` / `"still_image"` / `"cartoon_2d"` / `"uploaded_clip"` | Selects studio engine |
+| `dialogue_excerpt` | `"Substitute x = 5 minus y into equation two."` | Exact narration assigned to this scene |
+| `visual_description` | `"Plain whiteboard showing step-by-step substitution"` | High-level visual goal |
+| `whiteboard_instructions` | `"Write (1) and (2) first; highlight y term in blue"` | Step-by-step board progression |
+| `cartoon_instructions` | `""` | Optional 2D animation instructions (only when enabled) |
+| `required_assets` | `["built-in whiteboard"]` or `["teacher/intro.mp4"]` | Tracks required external assets |
+| `teacher_flow_prompt` | `None` or Google Flow prompt | Optional prompt when teacher footage is planned |
+| `supporting_image_prompt` | `None` or image prompt | Optional prompt when user opts into images |
+| `audio_instructions` | `"Voice only; 1.5s silent learning pause after step 2"` | Enforces audio focus rules |
+| `shot_size` & `camera_angle` | `"static"` / `"medium"` / `"close_up"` | Framing and visual intimacy |
+| `transition_in` / `transition_out` | `"hard_cut"` -> `"hard_cut"` | Editorial continuity (hard cuts default) |
 
 ---
 
-## 2. Why Shot Selection Matters (Visual Storytelling)
+## 3. Optional Teacher Footage Sheet (Dynamic 0..N Clips)
 
-Choose shot size for **emotional and pedagogical clarity**, not random variety:
-
-- **Establishing / Wide Shot (`1.00–1.08×`):** Orients the viewer in a new place (e.g., Lagos street at sunrise before Tunde steps into frame).
-- **Medium Shot (`1.12–1.22×`):** Best for teacher hooks, character dialogue, and body language (gestures + facial expression together).
-- **Close-Up (`1.38–1.52×`):** Captures emotional shifts—a tired blink at midnight, a sudden smile of understanding.
-- **Insert / Extreme Close-Up (`1.42–1.80×`):** Communicates story subtext without narration (e.g., a student's hand counting coins or sketching a key formula in a notebook).
-- **Over-the-Shoulder (`1.25–1.35×`):** Connects the character's point of view to the bus arriving or the diagram on a board.
-- **Static (`1.00×`):** Mandatory for `whiteboard` math/diagram holds so students read cleanly with zero motion fatigue.
-
----
-
-## 3. Hybrid Teacher Scene Sheet (Google Flow / Veo)
-
-For 10-minute educational lessons, reserve 4–6 **~10-second `teacher` shots** (opening hook, major section pivots, WAEC/JAMB question setup, closing recap). Calling `Storyboard.to_markdown()` automatically outputs a dedicated **Google Flow / Veo Teacher Scene Sheet** listing exact timestamps, spoken lines, expected upload filename (`teacher/shot_XX.mp4`), and a ready-to-paste visual prompt.
+Teacher footage is completely optional. Do **not** mandate a fixed count of 4 or 5 teacher scenes. Whenever teacher scenes are included in a storyboard:
+- Ask the user for the **teacher's name** (never hardcode a teacher identity).
+- Calling `Storyboard.to_markdown()` automatically outputs an **Optional Teacher Footage Requirements** section listing each planned clip's timestamps, exact spoken lines, upload path (`teacher/<shot_id>.mp4`), and footage prompt.
+- Verify exact word-for-word parity against the master narration using `verify_teacher_dialogue_parity()`.
 
 ---
 
 ## 4. Approval Gate
 
-`Storyboard.validate(require_approved=True)` and `scripts/produce_video.py` enforce `approved: true` before full-resolution final renders (`landscape_1080p`, `vertical_social`, `square_social`), while always allowing fast preview renders (`preview_*`) during iteration.
+Both `Storyboard.validate(require_approved=True)` and `scripts/produce_video.py` enforce explicit approval (`approved: true` plus `project_state.json` Mode C authorization when present) before final video rendering begins—with **no mandatory preview-first step** and **no `--force-unapproved` bypass**.

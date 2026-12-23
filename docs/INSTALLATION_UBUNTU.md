@@ -42,7 +42,7 @@ pkg install -y ffmpeg python python-pillow python-numpy
 pip install scipy pyyaml
 ```
 *ARM64 / Termux Notes:*
-- Prefer **`preview_landscape`** during iteration and **`landscape_720p_lowram`** (`1280x720`, `supersample=1`, `veryfast`) for final renders to stay comfortably under 1.4 GB RAM.
+- Prefer **`landscape_720p_lowram`** (`1280x720`, `supersample=1`, `veryfast`) for low-RAM VPS / ARM64 / Termux renders to stay comfortably under 1.4 GB RAM (optional `preview_*` presets remain available for quick diagnostics if explicitly requested).
 - `faster-whisper` (CTranslate2) may require prebuilt wheels or running inside `proot-distro ubuntu` on ARM64; if unavailable, pass `--skip-transcribe` to `ingest_audio.py` and `--clip-text` to `match_teacher_clip.py`.
 - `playwright` / Chromium is **not required**; `scripts/paint_p5brush_plate.py` generates organic watercolor wash plates purely in NumPy/PIL on ARM64!
 

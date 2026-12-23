@@ -98,19 +98,19 @@ Jovibe Video Studio natively unifies three visual scene types on a single timeli
 
 ---
 
-## 7. Export Presets & Preview-First Rule
+## 7. Export Presets & Direct Final Render Policy
 
-Defined in `config/export_presets.json`:
+Defined in `config/export_presets.json`. Once content and storyboard approvals are recorded, Mode C renders the final preset directly (no mandatory preview-first step) and runs mandatory internal QA (`ffprobe <= 600s`, codec/audio checks, and contact sheet):
 
 | Preset | Resolution | Aspect | FPS | Video Codec / CRF | Audio | Default Use |
 |---|---|---|---|---|---|---|
-| `preview_landscape` | `640x360` | `16:9` | `15` | `libx264` veryfast CRF 26 | AAC 128k | **Default during development** |
-| `preview_vertical` | `540x960` | `9:16` | `15` | `libx264` veryfast CRF 26 | AAC 128k | Fast vertical QA preview |
-| `preview_square` | `540x540` | `1:1` | `15` | `libx264` veryfast CRF 26 | AAC 128k | Fast square QA preview |
-| `landscape_1080p` | `1920x1080` | `16:9` | `24` (or `30`) | `libx264` medium CRF 19 | AAC 192k 48kHz | Final YouTube / educational video |
-| `landscape_720p_lowram` | `1280x720` | `16:9` | `24` (or `30`) | `libx264` veryfast CRF 21 | AAC 160k 44.1kHz | Termux / low-RAM final export |
+| `landscape_1080p` | `1920x1080` | `16:9` | `24` (or `30`) | `libx264` medium CRF 19 | AAC 192k 48kHz | **Default final YouTube / LearnItCurve export** |
+| `landscape_720p_lowram` | `1280x720` | `16:9` | `24` (or `30`) | `libx264` veryfast CRF 21 | AAC 160k 44.1kHz | Low-RAM VPS / Termux final export |
 | `vertical_social` | `1080x1920` | `9:16` | `24` (or `30`) | `libx264` medium CRF 19 | AAC 192k 48kHz | Reels / Shorts / TikTok |
 | `square_social` | `1080x1080` | `1:1` | `24` (or `30`) | `libx264` medium CRF 19 | AAC 192k 48kHz | Instagram / LinkedIn feed |
+| `preview_landscape` | `640x360` | `16:9` | `15` | `libx264` veryfast CRF 26 | AAC 128k | Optional diagnostic draft (not mandatory) |
+| `preview_vertical` | `540x960` | `9:16` | `15` | `libx264` veryfast CRF 26 | AAC 128k | Optional vertical diagnostic draft |
+| `preview_square` | `540x540` | `1:1` | `15` | `libx264` veryfast CRF 26 | AAC 128k | Optional square diagnostic draft |
 
 ---
 

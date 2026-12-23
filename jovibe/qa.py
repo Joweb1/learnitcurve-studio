@@ -29,9 +29,10 @@ def verify_video_export(
     expected_height: int | None = None,
     expected_fps: int | None = None,
     min_duration_sec: float = 0.5,
+    max_duration_sec: float | None = 600.0,
     require_audio: bool = True,
 ) -> dict[str, Any]:
-    """Run comprehensive automated stream, codec, dimension, and audio sanity checks."""
+    """Run comprehensive automated stream, codec, dimension, strict <=600s duration, and audio checks."""
     p = Path(video_path)
     issues: list[str] = []
     info = probe_media(p)
@@ -53,6 +54,11 @@ def verify_video_export(
     dur = float(info.get("duration_sec") or 0.0)
     if dur < min_duration_sec:
         issues.append(f"Video duration {dur:.2f}s below minimum {min_duration_sec:.2f}s.")
+    if max_duration_sec is not None and dur > max_duration_sec + 0.01:
+        issues.append(
+            f"Rendered video duration ({dur:.2f}s) exceeds strict 10-minute maximum ({max_duration_sec:.0f}s). "
+            "Return project for revision or split into subtopics."
+        )
 
     audio_metrics: dict[str, Any] = {}
     if require_audio:

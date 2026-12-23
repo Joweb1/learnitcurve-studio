@@ -1,5 +1,6 @@
 {
-  "default_dev_preset": "preview_landscape",
+  "default_preset": "landscape_1080p",
+  "default_dev_preset": "landscape_1080p",
   "presets": {
     "preview_landscape": {
       "label": "Preview Landscape (16:9 Fast Dev)",

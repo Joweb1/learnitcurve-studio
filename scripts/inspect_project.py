@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """
-Phase 1 Project Discovery & Asset Inspector for Jovibe Video Studio.
+Conversational Project Discovery, State & Asset Inspector for LearnItCurve Studio.
 
-Inspects any project folder (created via Web Studio UI or scripts/new_project.py):
-  - Probes all uploaded media in audio/, teacher/, animation/, images/, sfx/, references/, output/
-  - Reads user Creative Direction (`script/direction.md` / `project.json`) & per-asset notes
-  - Automatically determines operating mode:
-      * USER_ASSET_HYBRID_MODE: User uploaded master audio, teacher clips, images, animation clips, or SFX
-      * AUTONOMOUS_FULL_PRODUCTION_MODE: No external clips uploaded; AI produces complete video from user direction
+Works headlessly on any remote VPS or CLI project workspace (no local desktop browser
+or local Web Studio required):
+  - Loads persistent `project_state.json` (mode, revision, approval gates, user decisions,
+    source-vs-research records, render progress, and interrupted-render recovery availability)
+  - Inspects teacher-supplied documents in `sources/` (.pdf, .txt, .docx, .md, images, audio, video)
+  - Probes all uploaded media in `audio/`, `teacher/`, `animation/`, `images/`, `sfx/`, `references/`, `output/`
+  - Reports clear production readiness and missing assets so Antigravity can continue any session seamlessly.
 """
 
 from __future__ import annotations
@@ -21,9 +22,27 @@ from typing import Any
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
+from jovibe.project_state import ProjectState
 from jovibe.utils import MediaError, probe_media
 
-MEDIA_EXTS = {".mp4", ".mov", ".m4v", ".webm", ".mkv", ".wav", ".mp3", ".m4a", ".aac", ".ogg", ".png", ".jpg", ".jpeg", ".webp", ".gif"}
+MEDIA_EXTS = {
+    ".mp4",
+    ".mov",
+    ".m4v",
+    ".webm",
+    ".mkv",
+    ".wav",
+    ".mp3",
+    ".m4a",
+    ".aac",
+    ".ogg",
+    ".png",
+    ".jpg",
+    ".jpeg",
+    ".webp",
+    ".gif",
+}
+DOC_EXTS = {".pdf", ".txt", ".docx", ".md", ".rtf", ".csv", ".json"}
 DEFAULT_PROJECTS_ROOT = Path(os.environ.get("JOVIBE_PROJECTS_ROOT") or (ROOT / "projects"))
 
 
@@ -39,11 +58,18 @@ def resolve_project(arg: str) -> Path:
 
 def main() -> None:
     if len(sys.argv) < 2:
-        projs = sorted(d.name for d in DEFAULT_PROJECTS_ROOT.iterdir() if d.is_dir() and not d.name.startswith(".")) if DEFAULT_PROJECTS_ROOT.is_dir() else []
+        projs = (
+            sorted(d.name for d in DEFAULT_PROJECTS_ROOT.iterdir() if d.is_dir() and not d.name.startswith("."))
+            if DEFAULT_PROJECTS_ROOT.is_dir()
+            else []
+        )
         print(json.dumps({"projects_root": str(DEFAULT_PROJECTS_ROOT), "available_projects": projs}, indent=2))
         return
 
     pdir = resolve_project(sys.argv[1])
+    state_p = pdir / "project_state.json"
+    state: ProjectState | None = ProjectState.load(pdir) if state_p.is_file() else None
+
     meta_p = pdir / "project.json"
     meta = json.loads(meta_p.read_text(encoding="utf-8")) if meta_p.is_file() else {}
     dir_file = pdir / "script" / "direction.md"
@@ -55,11 +81,16 @@ def main() -> None:
         if not item.is_file():
             continue
         rel = item.relative_to(pdir)
-        if any(part.startswith(".") for part in rel.parts) or item.name == "project.json":
+        if any(part.startswith(".") for part in rel.parts) or item.name in {"project.json", "project_state.json"}:
             continue
         top = rel.parts[0] if len(rel.parts) > 1 else "root"
         rel_s = rel.as_posix()
-        rec: dict[str, Any] = {"relative_path": rel_s, "size_bytes": item.stat().st_size, "user_note": asset_notes.get(rel_s, "")}
+        rec: dict[str, Any] = {
+            "relative_path": rel_s,
+            "size_bytes": item.stat().st_size,
+            "kind": "document" if item.suffix.lower() in DOC_EXTS else ("media" if item.suffix.lower() in MEDIA_EXTS else "other"),
+            "user_note": asset_notes.get(rel_s, ""),
+        }
         if item.suffix.lower() in MEDIA_EXTS:
             try:
                 rec.update(probe_media(item))
@@ -67,6 +98,7 @@ def main() -> None:
                 rec["probe_error"] = str(exc)
         inventory.setdefault(top, []).append(rec)
 
+    has_sources = len(inventory.get("sources", [])) > 0
     has_audio = len(inventory.get("audio", [])) > 0
     has_teacher = len(inventory.get("teacher", [])) > 0
     has_anim = len(inventory.get("animation", [])) > 0
@@ -74,42 +106,78 @@ def main() -> None:
     has_custom_sfx = len(inventory.get("sfx", [])) > 0
 
     is_hybrid = any([has_audio, has_teacher, has_anim, has_images, has_custom_sfx])
-    mode = "USER_ASSET_HYBRID_MODE" if is_hybrid else "AUTONOMOUS_FULL_PRODUCTION_MODE"
+    asset_mode = "USER_ASSET_HYBRID_MODE" if is_hybrid else "AUTONOMOUS_FULL_PRODUCTION_MODE"
 
-    guidance = (
-        "User-uploaded assets detected! Respect all uploaded files and user notes: "
-        + ("Use uploaded audio/ as authoritative 1.0x master narration. " if has_audio else "Generate master narration via Gemini 3.8 Flash TTS (.env) or offline TTS. ")
-        + ("Extract speech from teacher/ clips to sync timing ONLY, then mute clip audio (-an) in final render. " if has_teacher else "")
-        + ("Incorporate uploaded animation/ clips cleanly (mute clip audio -an unless instructed otherwise). " if has_anim else "")
-        + ("Use uploaded images/ at the parts specified by user notes. " if has_images else "")
-        + "Fill remaining instructional/storytelling segments with expressive 2D cartoon animation and clean watermark-free whiteboard scenes."
-        if is_hybrid
-        else "No external media uploaded. Run Full Autonomous Production Mode following the user's creative direction: script, voiceover (.env Gemini TTS or offline TTS), 2D cartoon scenes, clean whiteboard diagrams, synced 9-category SFX, and -14 LUFS master."
-    )
-
-    print(
-        json.dumps(
-            {
-                "project_id": pdir.name,
-                "project_dir": str(pdir),
-                "title": meta.get("title", pdir.name),
-                "aspect_ratio": meta.get("aspect_ratio", "16:9"),
-                "production_mode": mode,
-                "creative_direction": direction,
-                "detected_user_assets": {
-                    "master_audio_count": len(inventory.get("audio", [])),
-                    "teacher_clip_count": len(inventory.get("teacher", [])),
-                    "external_animation_count": len(inventory.get("animation", [])),
-                    "uploaded_image_count": len([i for i in inventory.get("images", []) if not i["relative_path"].startswith("images/generated/")]),
-                    "custom_sfx_count": len(inventory.get("sfx", [])),
-                },
-                "guidance": guidance,
-                "inventory": inventory,
-            },
-            indent=2,
-            ensure_ascii=False,
+    # Check if an interrupted render work directory exists for recovery
+    work_dirs = sorted(str(d) for d in (pdir / "output").glob(".work_*") if d.is_dir()) if (pdir / "output").is_dir() else []
+    can_resume = bool(
+        work_dirs
+        or (
+            state is not None
+            and state.production_status == "interrupted"
+            and state.render_progress.get("work_dir")
+            and Path(str(state.render_progress["work_dir"])).is_dir()
         )
     )
+
+    operational_mode = state.mode if state else "content_development"
+    readiness_blockers = state.check_production_readiness(require_authorization=True) if state else [
+        "No project_state.json found yet; initialize Mode A content development state."
+    ]
+
+    guidance_parts: list[str] = [f"Active operational mode: {operational_mode}."]
+    if has_sources:
+        guidance_parts.append("Analyze teacher-supplied files in sources/ first and preserve the teacher's educational meaning.")
+    if has_audio:
+        guidance_parts.append("Uploaded audio/ detected: treat as authoritative master narration when confirmed.")
+    if has_teacher:
+        guidance_parts.append("Optional uploaded teacher/ clips detected: match speech to master narration and mute clip audio (-an) in final render.")
+    if has_images:
+        guidance_parts.append("Uploaded images/ detected: place according to approved storyboard.")
+    if not has_images and not has_teacher:
+        guidance_parts.append("Whiteboard and procedural drawing engines can handle visuals cleanly without mandatory external images or teacher footage.")
+    if can_resume:
+        guidance_parts.append("Interrupted render checkpoint detected: resume with scripts/produce_video.py (default --resume enabled).")
+
+    payload: dict[str, Any] = {
+        "project_id": pdir.name,
+        "project_dir": str(pdir),
+        "title": state.title if state else meta.get("title", pdir.name),
+        "subject": state.subject if state else "",
+        "operational_mode": operational_mode,
+        "aspect_ratio": state.user_decisions.get("aspect_ratio", "16:9") if state else meta.get("aspect_ratio", "16:9"),
+        "production_mode": asset_mode,
+        "creative_direction": direction,
+        "state_summary": (
+            {
+                "revision": state.revision,
+                "approvals": state.approvals,
+                "user_decisions": state.user_decisions,
+                "production_status": state.production_status,
+                "render_progress": state.render_progress,
+                "source_material_count": len(state.source_materials),
+                "researched_source_count": len(state.researched_information),
+                "exam_question_count": len(state.exam_questions),
+                "missing_assets": state.asset_requirements.get("missing_assets", []),
+                "final_video_path": state.final_video_path,
+            }
+            if state
+            else None
+        ),
+        "production_readiness_blockers": readiness_blockers,
+        "can_resume_interrupted_render": can_resume,
+        "detected_user_assets": {
+            "source_document_count": len(inventory.get("sources", [])),
+            "master_audio_count": len(inventory.get("audio", [])),
+            "teacher_clip_count": len(inventory.get("teacher", [])),
+            "external_animation_count": len(inventory.get("animation", [])),
+            "uploaded_image_count": len([i for i in inventory.get("images", []) if not i["relative_path"].startswith("images/generated/")]),
+            "custom_sfx_count": len(inventory.get("sfx", [])),
+        },
+        "guidance": " ".join(guidance_parts),
+        "inventory": inventory,
+    }
+    print(json.dumps(payload, indent=2, ensure_ascii=False))
 
 
 if __name__ == "__main__":

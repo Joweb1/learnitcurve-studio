@@ -102,7 +102,7 @@ class MultiTrackTimeline:
     """Interactive-ready programmatic multi-track timeline model."""
 
     project_id: str
-    preset_name: str = "preview_landscape"
+    preset_name: str = "landscape_1080p"
     clips: list[TimelineClip] = field(default_factory=list)
 
     def add_clip(self, clip: TimelineClip) -> "MultiTrackTimeline":
@@ -157,7 +157,7 @@ class MultiTrackTimeline:
         data = json.loads(Path(path).read_text(encoding="utf-8"))
         return cls(
             project_id=str(data.get("project_id", "project")),
-            preset_name=str(data.get("preset_name", "preview_landscape")),
+            preset_name=str(data.get("preset_name", "landscape_1080p")),
             clips=[TimelineClip.from_dict(c) for c in data.get("clips", [])],
         )
 

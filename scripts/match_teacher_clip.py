@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """
-Extract audio from uploaded ~10s Teacher clips (e.g., ~4 clips generated in Google Flow / Veo),
+Extract audio from optional uploaded Teacher clips (dynamic count 0..N, e.g., Google Flow / Veo clips),
 transcribe what the teacher says, and automatically map which scene & timestamp window each
 clip belongs to on the authoritative master narration timeline.
 
 Supports both:
   - Single clip mode:  --teacher-clip teacher/clip1.mp4
-  - Batch folder mode: --teacher-dir teacher/  (maps all ~4 clips chronologically to scenes!)
+  - Batch folder mode: --teacher-dir teacher/  (maps all uploaded clips chronologically to scenes!)
 """
 
 from __future__ import annotations
@@ -43,7 +43,7 @@ def match_batch_teacher_clips(
     pause_map: dict[str, Any] | None = None,
 ) -> list[dict[str, Any]]:
     """
-    Match a batch of uploaded teacher clips (e.g., 5 x 10s Google Flow videos with arbitrary
+    Match a dynamic batch of uploaded teacher clips (any count 1..N with arbitrary
     filenames) against master narration word timestamps and sort them in chronological timeline order.
     """
     mapped: list[dict[str, Any]] = []
@@ -68,10 +68,10 @@ def match_batch_teacher_clips(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Match one or all external teacher clips to the master narration timeline.")
+    parser = argparse.ArgumentParser(description="Match one or all optional external teacher clips to the master narration timeline.")
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--teacher-clip", help="Path to a single teacher clip (.mp4/.mov/.webm)")
-    group.add_argument("--teacher-dir", help="Folder containing multiple teacher clips (e.g. 5 x 10s Google Flow videos)")
+    group.add_argument("--teacher-dir", help="Folder containing optional uploaded teacher clips (dynamic count)")
     parser.add_argument("--master-transcript", required=True, help="Path to master_transcript.json from ingest_audio.py")
     parser.add_argument("--pause-map", help="Optional pause_map.json to convert master_sec -> exact timeline_sec")
     parser.add_argument("--clip-text", help="Optional manual transcript override (single clip mode)")

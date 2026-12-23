@@ -1,7 +1,7 @@
 {
   "name": "learnitcurve-studio",
-  "description": "Learnitcurve Studio — Reusable AI educational video production & content development studio enforcing the LearnItCurve Content Creation Standard (5–10 min lessons, ~40 scenes, 5 Google Flow teacher clips, JAMB/WAEC/NECO past questions, clean whiteboard + silent learning pauses, selective 2D cartoon story animation, local Web Studio UI, 13 transitions, and -14 LUFS audio mastering).",
-  "version": "1.0.0",
+  "description": "LearnItCurve Studio — Conversational, remotely operated AI educational video-production plugin for Antigravity CLI (3 modes: Content Development, Video Planning with dynamic storyboards, and Mode C direct final Video Production + mandatory internal QA; strict <=10 min duration validated via ffprobe; JAMB->WAEC past exam priority; optional teacher footage, images, Gemini TTS, and 2D cartoon animation; clean whiteboard with silent learning pauses and LearnItCurve fonts; persistent conversational state and interrupted-render recovery).",
+  "version": "2.0.0",
   "author": {
     "name": "Joweb1",
     "url": "https://github.com/Joweb1"

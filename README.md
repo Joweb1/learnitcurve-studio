@@ -1,59 +1,57 @@
-# Learnitcurve Studio
+# LearnItCurve Studio
 
-**Learnitcurve Studio** (`learnitcurve-studio`) is a modular, portable, Ubuntu- and ARM64/Termux-friendly AI educational video-production engine, local Web Studio asset manager, and reusable AI agent skill (`SKILL.md`). It implements the official **LearnItCurve Educational Video Content Creation Standard** (`references/learnitcurve_content_standard.md`) alongside clean watermark-free whiteboard animation, Google Flow teacher-clip auto-sync, selective hand-drawn 2D story animation, multi-track FFmpeg editing (13 transitions), and `-14 LUFS` audio mastering.
+**LearnItCurve Studio** (`learnitcurve-studio`) is a conversational, remotely operated AI educational video-production plugin and Python/FFmpeg rendering engine for **Antigravity CLI** (Ubuntu Linux VPS and ARM64/Termux-friendly).
+
+Antigravity serves directly as the dedicated LearnItCurve educational video-production agent across three clear operational modes—**Mode A (Content Development)**, **Mode B (Video Planning)**, and **Mode C (Direct Final Video Production + Mandatory Internal QA)**—with persistent conversational state (`project_state.json`), revision history (`revisions/`), and interrupted-render recovery.
 
 ---
 
 ## Core Capabilities
 
-- **Hand-Drawn 2D Character & Environment Animation (`jovibe/character.py`, `scene.py`, `drawing.py`, `animation.py`):**
-  - Articulated forward-kinematic character rigs (connected shoulders/elbows/wrists/hips/knees/ankles, blinking, eye gaze, eyebrows, 8 emotions, lip-sync, breathing, grounded walking/running cycles, sitting/studying, and secondary backpack motion).
-  - Multi-layer parallax worlds (Lagos morning street, campus walkway, warm night study room, swaying trees, drifting clouds, moving Danfo commuter buses & cars with rotating wheels, headlights, brake lights, and opening doors).
-  - Controlled organic hand-drawn ink outlines, subtle paper grain, soft radial lighting, contact shadows, and optional `p5.brush` watercolor wash plates.
-- **Clean Plain-Whiteboard Mode (`jovibe/whiteboard.py`):**
-  - Watermark-free warm-white canvas (`#FCFBF7`), bundled handwriting fonts (`Kalam`, `Patrick Hand`, `Short Stack`), rich math markup (`frac()`, `^`, `_`, inline marker colors), animated cell/diagram primitives, moving marker tip, and 100% pixel-stationary holds.
-- **Hybrid Teacher Clip & User Audio Workflow (`jovibe/teacher.py`, `scripts/ingest_audio.py`, `scripts/match_teacher_clip.py`):**
-  - Upload your own master narration audio → automatic `faster-whisper` word timestamps + silence detection + lossless silent learning pauses (`pause_map.json`).
-  - Upload ~10s teacher clips from Google Flow / Veo → automatic speech extraction and fuzzy timeline alignment + speed clamping (`0.85x–1.20x`) + audio muting (`-an`).
-- **Multi-Track Video Editor & 13 Scene Transitions (`jovibe/editor.py`, `transitions.py`):**
+- **Three-Mode Conversational Workflow & Persistent State (`jovibe/project_state.py`, `scripts/new_project.py`, `scripts/inspect_project.py`):**
+  - **Mode A — Content Development:** Analyzes teacher-supplied materials (`sources/`: notes, PDF, TXT, DOCX, images, audio, video), preserves the teacher's educational intent, distinguishes supplied facts from externally researched information, and integrates at least one authentic, verifiable past exam question (**JAMB first → WAEC second**; no automatic NECO fallback).
+  - **Mode B — Video Planning:** Generates a readable Markdown storyboard review table (`jovibe/storyboard.py`) with **dynamic scene counts** (no forced scene count), narration-to-scene consistency checks, optional asset choices, and a strict **`<= 10 minutes (600s)` maximum duration** with **no fixed minimum**.
+  - **Mode C — Direct Final Production + Mandatory Internal QA (`scripts/produce_video.py`):** Renders full final resolution directly once explicitly approved (no mandatory low-res preview step and no `--force-unapproved` bypass), recovers cleanly from interrupted VPS renders (`--resume`), and runs mandatory `ffprobe` (`<= 600s`) + audio + contact-sheet QA (`jovibe/qa.py`).
+- **Clean Plain-Whiteboard Mode (`jovibe/whiteboard.py`, `jovibe/drawing.py`):**
+  - Watermark-free warm-white canvas (`#FCFBF7`), bundled LearnItCurve fonts (`Kalam-Bold` for math, `PatrickHand-Regular` for teaching notes/text, `DejaVuSans-Bold` / `DejaVuMathTeXGyre` for math symbols), rich math markup (`frac()`, `^`, `_`, inline marker colors), progressive reveals, silent learning pauses, **zero writing SFX**, and **zero background music**.
+- **Optional Flexible Assets:**
+  - **Narration:** Authoritative uploaded master audio (`scripts/ingest_audio.py` + `pause_map.json`) OR optional Gemini TTS (`jovibe.audio.synthesize_narration_gemini` via `.env` `GEMINI_API_KEY`, strictly separate from Antigravity auth).
+  - **Teacher Footage (Optional, Dynamic 0..N):** Auto-aligns uploaded clips (`scripts/match_teacher_clip.py`), verifies word-for-word dialogue parity (`verify_teacher_dialogue_parity()`), clamps speed safely (`0.85x–1.20x`), and mutes source audio (`-an`).
+  - **Supporting Images (Optional):** Supports uploaded images or explicit on-demand AI generation (`scripts/generate_image_on_demand.py --confirm-user-requested`), with seamless fallback to the whiteboard & procedural drawing engine.
+  - **Expressive 2D Cartoon Animation (Optional):** Articulated character rigs, parallax environments, 12 animation principles, and 9-category CC0 sound design—used only when storytelling adds educational value (`use_cartoon_animation: true`), with music/ambience/SFX strictly gated to `cartoon_2d` scenes.
+- **Multi-Track Video Editor & 13 Scene Transitions (`jovibe/editor.py`, `jovibe/transitions.py`):**
   - Tracks: `video`, `animation`, `image`, `music`, `ambient`, `foley`, `sfx`, `dialogue`, `captions`.
-  - All 13 transitions (`hard_cut`, `match_cut`, `cut_on_action`, `cross_dissolve`, `fade_to_black`, `fade_from_black`, `j_cut`, `l_cut`, `whip_pan`, `wipe`, `smash_cut`, `zoom_transition`, `iris`) via constant-memory pairwise FFmpeg assembly.
-- **9-Category CC0 Sound Design & `-14 LUFS` Mastering (`jovibe/sfx_synth.py`, `audio.py`):**
-  - 23 locally synthesized royalty-free (`CC0-1.0`) SFX assets indexed with full licence metadata (`assets/sfx/library.json`).
-  - Automatic animation-to-audio event sync (footsteps, bus approach/brake/door, whiteboard scribbles, chimes) + fast `O(N)` sidechain voice ducking + EBU R128 `loudnorm`.
-- **Export Presets & Automated Visual QA (`config/export_presets.json`, `jovibe/qa.py`):**
-  - Preview-first presets (`preview_landscape`, `preview_vertical`, `preview_square`) + final exports (`landscape_1080p`, `landscape_720p_lowram`, `vertical_social`, `square_social`).
-  - Automated stream/codec/sync/clipping checks + labelled contact-sheet PNG generation.
-
-- **Local Web Studio Interface (`studio/server.py`, `studio/studio.sh`):**
-  - Zero-dependency local browser UI (`./studio/studio.sh start` on your Ubuntu or Termux machine) where you view all rendered videos in one place, click **Create New Video Project**, save your creative direction/script, and upload Master Audio, Google Flow Teacher Clips, External Animation Clips, Images, and Custom SFX with per-file instructions.
-  - `scripts/inspect_project.py` automatically detects uploaded files (`USER_ASSET_HYBRID_MODE`) vs full autonomous production (`AUTONOMOUS_FULL_PRODUCTION_MODE`).
+  - Pairwise constant-memory FFmpeg assembly supporting all 13 transitions (`hard_cut` default) and `-14 LUFS / -1 dBTP` broadcast audio mastering.
 
 ---
 
-## Install in Any Antigravity Instance (Plugin or Skill)
+## Install or Update in Antigravity (Plugin or Skill)
 
-This repository ships with **both** a native Antigravity plugin manifest (`plugin.json` + `skills/learnitcurve-studio/SKILL.md` + `rules/AGENTS.md`) **and** a root `SKILL.md` so you can install it either way:
+This repository ships with **both** an Antigravity plugin manifest (`plugin.json` + `skills/learnitcurve-studio/SKILL.md` + `rules/AGENTS.md`) **and** a root `SKILL.md`:
 
-### Option A — Install as an Antigravity Plugin (Recommended)
+### Option A — Install / Update as an Antigravity Plugin (Recommended)
 ```bash
-# Via Antigravity CLI:
+# Fresh install via Antigravity CLI:
 agy plugin install https://github.com/Joweb1/learnitcurve-studio
 
-# Or manually into your global Antigravity plugins folder:
+# Or clone / update manually in ~/.gemini/config/plugins:
 mkdir -p ~/.gemini/config/plugins
 git clone https://github.com/Joweb1/learnitcurve-studio.git ~/.gemini/config/plugins/learnitcurve-studio
+# To update an existing install:
+git -C ~/.gemini/config/plugins/learnitcurve-studio pull origin main
 ```
 
-### Option B — Install as a Standalone Skill
+### Option B — Install / Update as a Standalone Skill
 ```bash
 mkdir -p ~/.gemini/config/skills
 git clone https://github.com/Joweb1/learnitcurve-studio.git ~/.gemini/config/skills/learnitcurve-studio
+# To update an existing install:
+git -C ~/.gemini/config/skills/learnitcurve-studio pull origin main
 ```
 
 ---
 
-## Quickstart (Ubuntu / Linux / Termux)
+## Quickstart (Ubuntu / Linux VPS / Termux)
 
 ```bash
 # 1. Install dependencies & verify environment + CC0 SFX library
@@ -61,34 +59,35 @@ sudo apt-get update && sudo apt-get install -y ffmpeg python3 python3-pip python
 pip install pillow numpy scipy pyyaml faster-whisper edge-tts
 python3 scripts/check_env.py
 
-# 2. Optional: Launch the local Learnitcurve Studio Web UI on your machine
-./studio/studio.sh start
-# Open http://127.0.0.1:8765 in your local browser to create projects & upload assets
+# 2. Initialize a new project in Mode A (Content Development)
+python3 scripts/new_project.py ./projects/my_lesson --title "Simultaneous Equations" --subject "Mathematics"
 
-# 3. Inspect a project's uploaded assets & creative direction
+# 3. Inspect project state, sources/, uploaded assets, and production readiness
 python3 scripts/inspect_project.py ./projects/my_lesson
 
-# 4. Run automated unit & integration tests
+# 4. Run full automated unit & workflow test suite
 python3 -m unittest discover -s tests -v
 ```
+
+*(Note: The optional local browser asset viewer in `studio/` remains available as a standalone utility for local machines, though the primary workflow operates headlessly through the remote Antigravity CLI without requiring it.)*
 
 ---
 
 ## Directory Structure
 
 ```text
-jovibe-video-studio/
-├── SKILL.md                      # AI Agent Coordinator Skill
-├── README.md                     # This overview
-├── jovibe/                       # Independent modular Python engine packages
-├── scripts/                      # CLI entry points for agents & creators
-├── config/                       # Export presets, artistic palettes, .env.example
+learnitcurve-studio/
+├── plugin.json                   # Antigravity Plugin Manifest (v2.0.0)
+├── SKILL.md                      # Root AI Agent Skill
+├── skills/learnitcurve-studio/   # Plugin Skill Entrypoint
+├── rules/AGENTS.md               # Plugin Operating Rules
+├── jovibe/                       # Modular Python engine + persistent ProjectState
+├── scripts/                      # Headless CLI entry points (new, inspect, ingest, match, produce)
+├── config/                       # Export presets (landscape_1080p default), palettes, .env.example
 ├── templates/                    # Starter character, storyboard, and project JSON templates
-├── examples/                     # Tests A–E & 1-Minute Hybrid Studio Showcase
-├── tests/                        # Automated test suite
-├── assets/                       # Bundled TTF fonts & 9-category CC0 SFX library + metadata
-├── references/                   # Modular sub-skill references
-└── docs/                         # 14 engineering & production manuals
+├── examples/                     # Demonstration scripts
+├── tests/                        # Automated unit & v2 conversational workflow test suites
+├── assets/                       # Bundled LearnItCurve TTF fonts & 9-category CC0 SFX library
+├── references/                   # Content standard, optional teacher sync & whiteboard rules
+└── docs/                         # Production, storyboarding, QA, editing & installation manuals
 ```
-
-See [docs/INSTALLATION_UBUNTU.md](docs/INSTALLATION_UBUNTU.md) and [docs/PRODUCTION_MANUAL.md](docs/PRODUCTION_MANUAL.md) for complete setup and production walkthroughs.

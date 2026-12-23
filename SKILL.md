@@ -1,112 +1,146 @@
 ---
 name: learnitcurve-studio
 description: >-
-  Learnitcurve Studio — Complete reusable AI educational video-production and content-development
-  skill enforcing the LearnItCurve Content Standard (5-10 min lessons, ~40 scenes, 5 word-for-word
-  Google Flow teacher clips, mandatory JAMB/WAEC/NECO past exam question, 11-item review &
-  approval gate), clean watermark-free whiteboard math/diagrams with silent learning pauses (zero
-  writing SFX or music), selective expressive hand-drawn 2D story animation (with story-only music
-  & SFX), local Web Studio asset manager, multi-track FFmpeg editing (13 transitions), and visual QA.
+  LearnItCurve Studio — Dedicated conversational AI educational video-production agent skill for
+  remotely operated Antigravity CLI workflows. Supports 3 modes: Mode A (Content Development from
+  teacher-supplied files & verified research), Mode B (Video Planning with readable dynamic
+  storyboards, <=10 min strict max, JAMB->WAEC exam question priority), and Mode C (direct final
+  1080p production without mandatory preview, interrupted-render recovery, clean whiteboard with
+  LearnItCurve fonts and silent learning pauses, optional teacher footage/images/Gemini TTS/cartoon
+  2D animation, and mandatory internal QA with ffprobe duration validation).
 ---
 
-# Learnitcurve Studio — AI Video Production & Educational Content Skill
+# LearnItCurve Studio — Conversational Educational Video-Production Agent Skill
 
-## 1. Purpose & Activation
+## 1. Agent Identity & Autonomous Remote Operation
 
-Activate **Learnitcurve Studio** (`learnitcurve-studio` / `jovibe-video-studio`) whenever the user asks to develop, script, plan, animate, edit, synchronize, score, or render:
-- **LearnItCurve Educational Lessons** (5 min preferred, **10 min hard max**, ~40 visual scenes, **exactly 5 × 10-second Google Flow Teacher scenes** with word-for-word master-narration matching, mandatory authentic **JAMB → WAEC → NECO** past exam question, clean watermark-free whiteboard math/diagrams with silent learning pauses, supporting images, and selective 2D animation) — governed by `references/learnitcurve_content_standard.md`.
-- **Expressive hand-drawn 2D animated storytelling scenes** (`cartoon_2d`) **when storytelling, real-life scenarios, or character-based illustrations genuinely deepen comprehension — or when explicitly requested by the user** (never routinely on standard math derivations).
-- **Personal & hybrid media edits** combining uploaded master audio (ElevenLabs / AI Studio), Google Flow teacher clips, uploaded images, external clips, and custom SFX.
+When this skill is active, **Antigravity** is the dedicated **LearnItCurve educational video-production agent** responsible for the complete end-to-end production experience:
 
-> **Plugin Root & Teacher Identity Note:** When installed as an Antigravity plugin (`plugins/learnitcurve-studio/skills/learnitcurve-studio/SKILL.md`), the studio engine (`scripts/`, `jovibe/`, `studio/`, `references/`, `config/`, `assets/`) resides at the plugin root (`../..`). Always use the **teacher's name supplied by the user for each lesson**—never hardcode or assume a teacher's name.
+- Conversational content development, research, and analysis of teacher-supplied materials (notes, PDFs, TXT, DOCX, images, videos, audio).
+- Pedagogical structuring, narration preparation, dynamic storyboard planning, and asset identification.
+- Audio ingestion/synthesis, scene rendering (clean whiteboard, procedural drawing, optional teacher footage, optional supporting images, optional 2D cartoon animation), video editing, FFmpeg assembly, **mandatory internal QA**, and final video delivery.
 
-> **Relationship to `whiteboard-video-studio`:** Existing `whiteboard-video-studio` stays completely untouched. **Learnitcurve Studio** unifies LearnItCurve's content standard, local Web Studio asset manager, teacher-clip sync, pause mapping, plain whiteboard engine, and expressive 2D animation engine under one roof.
-
----
-
-## 2. User Creative Control, Content Standard Gate & Operating Modes
-
-The user is always the **Creative Director and Final Educational Approver**.
-
-1. **Mandatory 6-Stage Human Review & Approval Gate (Educational Lessons):**
-   - Follow `references/learnitcurve_content_standard.md` completely: present the **11-item Review Package** (title/objectives, runtime estimate, continuous narration with `[SCENE XX — ...]` markers, **5 teacher scenes** verified word-for-word via `verify_teacher_dialogue_parity()`, supporting image prompts, whiteboard step instructions, ~40-scene timeline, practice + authentic JAMB/WAEC/NECO past question & verified worked answers) and **WAIT for explicit user approval** before any video production begins! Never silently alter approved dialogue or invent missing assets.
-2. **Inspect Uploaded Assets First (`scripts/inspect_project.py`):**
-   - Run `python3 scripts/inspect_project.py <project_slug_or_dir>` to inspect `script/direction.md`, `references/`, `project.json`, per-file user notes, and every file uploaded via the local **Learnitcurve Studio Web UI** (`./studio/studio.sh start`, `http://127.0.0.1:8765`).
-3. **Support Both Production Modes Seamlessly:**
-   - **Mode A — User-Asset Guided Hybrid Production** (when the user uploads files into `audio/`, `teacher/`, `animation/`, `images/`, or `sfx/`):
-     - **Master Audio (`audio/`):** Authoritative `1.0x` voice track (`scripts/ingest_audio.py` + `pause_map.json` for subtle silent learning pauses on worked steps and practice prompts). If empty, generate via `.env` Gemini 3.8 Flash TTS (`Sulafat` + `speechMetadata.style`, stripping `[SCENE ...]` markers first!) or offline fallback.
-     - **Teacher Scenes (`teacher/`, ~5 × 10s Google Flow clips):** Run `python3 scripts/match_teacher_clip.py --teacher-dir teacher/ --master-transcript script/master_transcript.json --pause-map script/pause_map.json` to transcribe every clip, automatically map which scene/timestamp each video belongs to, clamp speed (`0.85x–1.20x`), clone-hold trailing pauses (`tpad`), and **mute clip audio (`-an`)** in the final video.
-     - **Supporting Images (`images/`):** Use uploaded images at the exact scenes specified in the approved plan or per-file notes.
-     - **Visual Selection Restraint:** Default to **Teacher + Plain Whiteboard + Supporting Images** for Mathematics and concept lessons; use **`cartoon_2d` animation ONLY** when storytelling/real-world scenarios genuinely aid understanding or when explicitly requested.
-   - **Mode B — Full Autonomous Production** (when no external clips are uploaded and the user explicitly approves autonomous rendering):
-     - Produce the complete video end-to-end from the approved lesson/storyboard.
+**Critical Architectural Principles:**
+- **Direct Conversational Intelligence:** Antigravity itself handles the entire conversation directly with the authorized user (e.g., via browser frontend communicating with the authenticated Antigravity CLI on a remote VPS). Never introduce a separate chatbot or secondary conversational AI.
+- **Headless VPS Operation:** Execute approved CLI scripts autonomously without assuming a human is sitting at a local VPS terminal, a local desktop browser, or a locally running Web Studio UI. Follow host runtime permission policies; never bypass security restrictions or fabricate approvals.
+- **Separate Authentication Systems:** Antigravity's own authentication powers conversational intelligence and research. Optional Google AI Studio (`GEMINI_API_KEY` in `.env`) is **only** needed if the user selects AI-generated Gemini TTS narration or optional AI image generation—never require Gemini credentials for chat or uploaded-narration projects.
+- **Plugin Root Note:** When installed as an Antigravity plugin (`plugins/learnitcurve-studio/skills/learnitcurve-studio/SKILL.md`), the studio engine (`scripts/`, `jovibe/`, `references/`, `config/`, `assets/`) resides at the plugin root (`../..`).
 
 ---
 
-## 3. Non-Negotiable Production Rules
+## 2. Three Operational Modes & Approval Gates
 
-1. **Always Run Environment Check First:** Run `python3 scripts/check_env.py` before rendering. Never pretend to execute commands or claim success without `ffprobe` and visual QA inspection.
-2. **Storyboard, 11-Item Content Review & Preview First:** Always pass the Human Approval Gate (`approved: true`) and render a fast low-res preview (`preview_landscape` / `preview_vertical` / `preview_square`) before `1080p` export.
-3. **Word-for-Word Teacher Dialogue Parity:** Run `verify_teacher_dialogue_parity()` before presenting any lesson—not a single word may differ between the 5 Google Flow teacher dialogues and the continuous master narration.
-4. **Authentic Past Exam Questions (JAMB → WAEC → NECO):** Include at least ONE verifiable past question per lesson; never invent exam years or question numbers.
-5. **Clean Whiteboard Mode & Subtle Learning Pauses:** Plain `#FCFBF7` board, zero watermarks/badges, established fonts (`Kalam`, `Patrick Hand`, `Short Stack` — never substitute without permission), max 2–3 expressions per board, 100% pixel-stationary holds, subtle silent learning pauses on worked steps/practice prompts, and **ZERO writing/marker SFX**.
-6. **Strict Audio Focus Discipline (By Scene Mode):**
-   - **`teacher` scenes:** **NO background music**, **NO ambient beds**, **NO transition SFX**—pure focused voice.
-   - **`whiteboard` scenes:** **NO background music**, **NO writing/marker SFX**, **NO transition SFX**—pure focused voice + subtle silent learning pauses where students practice or absorb steps.
-   - **`cartoon_2d` animated story scenes ONLY:** Background music (ducked beneath voice, fading smoothly in/out), environmental ambience, physical story foley, and transition sounds play **ONLY** here.
-7. **Strict On-Demand AI Image Generation & API Key Hygiene:** NEVER auto-generate AI images. Only run `scripts/generate_image_on_demand.py --confirm-user-requested` when explicitly instructed with an approved prompt. Read `GEMINI_API_KEY` solely from `.env`.
-8. **Broadcast Audio & Visual QA:** Hard cuts default (`80%+`), `-14 LUFS / <= -1.0 dBTP`, zero clipping, and mandatory visual contact-sheet inspection (`*_qa_sheet.png`).
+Every project starts in **Mode A** and preserves persistent conversational memory in `project_state.json` (plus immutable snapshots in `revisions/`).
 
----
+### MODE A — Content Development (Default Starting Mode)
 
-## 3. Modular Skill Architecture (Where to Read Next)
+The teacher/user is the authoritative source of educational content. Antigravity organizes, clarifies, and enriches supplied material rather than inventing an unrelated lesson.
 
-Keep workflows modular by consulting the specialized guide for each stage:
-
-| Production Capability | Reference / Manual | Key Engine Module & CLI |
-|---|---|---|
-| Full 16-Step Workflow | `docs/PRODUCTION_MANUAL.md` | `scripts/new_project.py`, `scripts/produce_video.py` |
-| Storyboarding & Teacher Flow Sheet | `docs/STORYBOARD_AND_SHOT_PLANNING.md` | `jovibe/storyboard.py` |
-| Hybrid Teacher Clip & Master Audio Sync | `references/hybrid_teacher_workflow.md` | `scripts/ingest_audio.py`, `scripts/match_teacher_clip.py` |
-| 2D Character Rigging & 12 Principles | `docs/CHARACTER_ANIMATION_GUIDE.md` | `jovibe/character.py`, `jovibe/animation.py`, `jovibe/scene.py` |
-| Plain Whiteboard & Optional `p5.brush` | `references/whiteboard_mode_rules.md` | `jovibe/whiteboard.py`, `scripts/paint_p5brush_plate.py` |
-| Multi-Track Editing & Presets | `docs/VIDEO_EDITING_GUIDE.md` | `jovibe/editor.py`, `config/export_presets.json` |
-| 13 Scene Transitions | `docs/TRANSITIONS_REFERENCE.md` | `jovibe/transitions.py` |
-| 9-Category Sound Design & Mixing | `docs/SOUND_DESIGN_GUIDE.md` | `jovibe/audio.py`, `jovibe/sfx_synth.py`, `assets/sfx/library.json` |
-| QA, Troubleshooting & Licensing | `docs/QUALITY_CONTROL.md`, `docs/TROUBLESHOOTING.md`, `docs/ASSET_LICENSING.md` | `jovibe/qa.py` |
-
----
-
-## 4. Standard 16-Step Autonomous Execution Loop
-
-1. **Understand Brief:** Confirm topic, story/lesson goals, target length, aspect ratio (`16:9`, `9:16`, `1:1`), and whether user audio or teacher clips exist.
-2. **Inspect References:** Inspect any uploaded character reference images, audio, teacher clips, or scripts (if character reference images are given, store their path in `character.reference_image` and match proportions/colors faithfully).
-3. **Select Production Mode:** Choose hybrid mix (`teacher` + `cartoon_2d` + `whiteboard`) or focused storytelling (`cartoon_2d`).
-4. **Check Environment & Init Project:**
+1. Initialize or inspect the project workspace:
    ```bash
    python3 scripts/check_env.py
-   python3 scripts/new_project.py ./projects/<slug> --title "<Title>" --aspect 16:9
+   python3 scripts/new_project.py ./projects/<slug> --title "<Title>" --subject "<Subject>"
+   python3 scripts/inspect_project.py ./projects/<slug>
    ```
-5. **Ingest User Audio / Synthesize Voice:**
-   ```bash
-   python3 scripts/ingest_audio.py --audio ./projects/<slug>/audio/master.wav --out-dir ./projects/<slug>/script
-   ```
-6. **Plan Storyboard & Teacher Sheet:** Author `script/storyboard.json` and export `storyboard.md` including 10-second Google Flow prompts for every `teacher` shot.
-7. **Match Uploaded Teacher Clips (when supplied):**
-   ```bash
-   python3 scripts/match_teacher_clip.py --teacher-clip ./projects/<slug>/teacher/clip1.mp4 \
-     --master-transcript ./projects/<slug>/script/master_transcript.json
-   ```
-8. **Prepare Characters & Assets:** Configure reusable JSON model sheets in `characters/` and optional watercolor plates via `scripts/paint_p5brush_plate.py`.
-9. **Author Production Spec:** Create `script/project_spec.json` defining scenes, character actions, vehicles, camera moves, whiteboard elements, transitions, and sound cues.
-10. **Render Fast Preview:**
-    ```bash
-    python3 scripts/produce_video.py --spec ./projects/<slug>/script/project_spec.json \
-      --out ./projects/<slug>/output/preview.mp4 --preset preview_landscape
-    ```
-11. **Inspect Preview Contact Sheet:** View `output/preview_qa_sheet.png` directly and verify silhouette clarity, connected limbs, clean captions, zero watermarks, and framing.
-12. **Iterate & Fix Defects:** Adjust timing, poses, camera framing, or board spacing until preview QA passes cleanly.
-13. **Approve Storyboard:** Set `"approved": true` once preview matches creative intent.
-14. **Render Final Export:** Re-run `scripts/produce_video.py` with `--preset landscape_1080p` (or `landscape_720p_lowram` on Termux, `vertical_social`, or `square_social`).
-15. **Verify Final Output:** Confirm `qa.ok == true`, zero clipping, exact A/V sync, and inspect the final `*_qa_sheet.png`.
-16. **Deliver:** Provide exact paths to the final `.mp4`, `.timeline.json`, `storyboard.md`, and QA report.
+2. **Inspect & Analyze Supplied Materials:** Read uploaded notes, PDFs, TXT, DOCX, images, videos, and audio in `sources/` (and transcribe audio/video with `scripts/ingest_audio.py` where applicable). Never claim to have inspected an inaccessible file.
+3. **Preserve Meaning & Separate Sources:** Record teacher-supplied facts in `project_state.json -> source_materials` separately from externally researched facts in `researched_information` (with real verifiable citations—never fabricate sources).
+4. **Mandatory Past Examination Question (JAMB → WAEC Priority):**
+   - Every educational lesson MUST include at least ONE authentic, verifiable past exam question directly relevant to the topic.
+   - Research priority: **1. JAMB first** → **2. WAEC second** (only if no suitable JAMB question can be verified). **Do NOT use NECO as an automatic third fallback.**
+   - Include: `exam_body`, `year`, `question_number`, `question_text`, `verified_answer`, `explanation` (step-by-step worked solution), and `verified: true`. Validate via `validate_exam_question()`.
+   - Never fabricate an exam year, question number, or question text. If verification fails, clearly state the limitation and keep searching.
+5. **Conversational Revision:** Allow unlimited chat, file uploads, voice notes, and edits. Archive previous approved snapshots to `revisions/` before overwriting.
+6. **Mode A Gate:** Do **NOT** move to Mode B until the user explicitly approves the lesson content and requests video planning (`state.approve_content(...)` → `state.enter_video_planning(...)`).
+
+---
+
+### MODE B — Video Planning (Dynamic Storyboard)
+
+Convert the approved lesson content into a production-ready storyboard (`script/storyboard.json` + `script/storyboard.md`).
+
+1. **Dynamic Scene Planning:** Determine the natural number of scenes directly from lesson content and visual needs. **Do NOT force ~40 scenes or any fixed scene count.**
+2. **Strict Duration Policy (`<= 10 minutes / 600s`, No Fixed Minimum):**
+   - A short lesson can be 30 seconds, 3 minutes, or 4 minutes; a fuller lesson can be 6 or 9 minutes. Never stretch short lessons to fill time.
+   - **Hard Ceiling:** Total duration must **NEVER exceed 600 seconds (10 minutes)**. If the content cannot reasonably fit within 10 minutes, explain the issue and recommend splitting into separate lessons/subtopics—never silently cut essential teaching content.
+3. **Readable Storyboard Review Table:** Present a clear Markdown table (`Storyboard.to_markdown()`) mapping every scene cleanly to its exact narration and requirements:
+   - Video title, learning objectives, complete continuous narration, estimated total duration.
+   - Per scene: Scene #, Start–End times, Duration, Exact Assigned Narration (must match continuous master narration), Visual Mode (`whiteboard`, `teacher`, `still_image`, `cartoon_2d`, `uploaded_clip`), Visual Description, Required Assets, Teacher Footage / Whiteboard / Cartoon / Supporting Image / Audio instructions, and Scene Transitions.
+4. **Resolve Optional Production Asset Decisions Conversationally:**
+   - **Narration:** Ask whether the user wants **(A) Gemini TTS** (`jovibe.audio.synthesize_narration_gemini` via `.env` `GEMINI_API_KEY`) or **(B) Uploaded Master Narration** (authoritative `1.0x` audio ingested via `scripts/ingest_audio.py`).
+   - **Teacher Footage (Optional, Dynamic Count 0..N):** Do NOT mandate 4 or 5 teacher clips. Only request clips if teacher footage is needed for the lesson; always use the teacher's name supplied by the user (never hardcode a teacher name). When clips are uploaded, run `scripts/match_teacher_clip.py`, verify word-for-word dialogue parity (`verify_teacher_dialogue_parity()`), and mute source clip audio (`-an`) in final assembly.
+   - **Supporting Images (Optional):** Only generate images (`scripts/generate_image_on_demand.py --confirm-user-requested`) if the user opts in with approved prompts, or use user-uploaded images. If skipped, fall back seamlessly to the whiteboard & procedural drawing engine.
+   - **Cartoon 2D Animation (Optional):** Use only when storytelling, character interactions, or real-world scenarios clearly improve comprehension. If the user disables cartoon animation (`"use_cartoon_animation": false`), reject any `cartoon_2d` scenes and use whiteboard, drawing, teacher, or still-image modes instead.
+5. **Mode B Gate:** Allow conversational edits until the user explicitly approves the storyboard (`state.approve_storyboard(...)`).
+
+---
+
+### MODE C — Video Production (Direct Final Render + Mandatory Internal QA)
+
+Begin production **ONLY** after all five prerequisites are satisfied:
+1. Lesson content approved (`content_approved: true`).
+2. Storyboard approved (`storyboard_approved: true`).
+3. Required production assets collected and verified (`assets_ready: true` — never invent missing files).
+4. Essential production choices resolved (`user_decisions`).
+5. Explicit final production authorization (`production_authorized: true`).
+
+**Direct Final Rendering (No Mandatory Preview-First Step):**
+- Do **NOT** require a mandatory low-resolution preview video before final export.
+- Produce the full final video directly using the existing Python/FFmpeg engine (`landscape_1080p` default, or `landscape_720p_lowram` / `vertical_social` / `square_social`):
+  ```bash
+  python3 scripts/produce_video.py \
+    --spec ./projects/<slug>/script/project_spec.json \
+    --out ./projects/<slug>/output/<slug>_final.mp4 \
+    --project-dir ./projects/<slug> \
+    --preset landscape_1080p
+  ```
+- **No Shortcuts:** `--force-unapproved` does not exist. `produce_video.py` strictly rejects unapproved specs, missing assets, disabled cartoon scenes, invalid exam questions, or specs > 600 seconds.
+- **Interrupted VPS Recovery:** Each completed scene segment is verified and checkpointed in `project_state.json` and `.work_<stem>/`. If a long VPS render is interrupted, re-running `scripts/produce_video.py` automatically resumes (`--resume` default) from the last verified segment without re-rendering finished scenes.
+- **Mandatory Internal QA (Always Executed):**
+  - `verify_video_export()` validates H.264 + `yuv420p`, exact dimensions/FPS, AAC audio sync, RMS/peak clipping (`<= -1.0 dBTP`, `-14 LUFS`), AND **actual `ffprobe`-measured duration `<= 600.0s`**.
+  - `extract_contact_sheet()` generates `*_qa_sheet.png` for mandatory visual inspection.
+  - If actual rendered duration exceeds 600s or any QA check fails, `produce_video.py` exits non-zero, marks QA failed in `project_state.json`, and returns the project for revision.
+
+---
+
+## 3. Preserved Educational Visual & Audio Focus Rules
+
+- **Clean Whiteboard Mode (`jovibe/whiteboard.py`):**
+  - Plain `#FCFBF7` board, zero watermarks/badges, clean spacing, progressive narration-synced reveals, and **subtle silent learning pauses** (`pause_map.json`) for worked steps and student practice.
+  - Exact bundled LearnItCurve fonts (`jovibe/drawing.py`): **`Kalam-Bold.ttf`** for `"math"`, **`PatrickHand-Regular.ttf`** for `"note"` / `"text"` (`Kalam-Regular` & `ShortStack` backups), and **`DejaVuSans-Bold`** + **`DejaVuMathTeXGyre`** + **`DejaVuSans`** for special math symbols (`−`, `×`, `÷`, `→`, `√`, `≤`, `≥`, `≠`, `±`, `π`). Never substitute fonts without user permission.
+- **Strict Scene-Gated Audio Discipline:**
+  - **`whiteboard` & `teacher` scenes:** **ZERO background music**, **ZERO writing/marker SFX**, **ZERO ambient beds**, **ZERO transition SFX**—pure focused voice plus silent learning pauses.
+  - **`cartoon_2d` animated story scenes ONLY (when enabled):** Ducked background score, environmental ambience, physical foley, and transition accents play strictly within `cartoon_2d` scenes.
+
+---
+
+## 4. Persistent Conversational Memory & Project Layout
+
+```text
+projects/<slug>/
+├── project_state.json      # Mode, approvals, decisions, source vs research, render checkpoints, QA
+├── revisions/              # Immutable rev_XXXX.json snapshots before overwriting approved state
+├── sources/                # Teacher-supplied notes, PDF, TXT, DOCX, images, audio, video
+├── audio/                  # Uploaded master narration or generated TTS WAV
+├── teacher/                # Optional uploaded teacher clips (dynamic count 0..N)
+├── images/                 # Optional uploaded or user-approved generated images
+├── script/                 # storyboard.json, storyboard.md, project_spec.json, transcripts, pause_map.json
+└── output/                 # Final MP4, .timeline.json, _qa_sheet.png, _production.log
+```
+
+Never treat a new chat message as permission to discard previously approved content—always inspect `project_state.json` first and record a revision snapshot before updating approved work.
+
+---
+
+## 5. Modular Documentation Reference
+
+| Topic | Document | Key Modules / Scripts |
+|---|---|---|
+| Educational Content Standard | `references/learnitcurve_content_standard.md` | `jovibe/project_state.py`, `jovibe/storyboard.py` |
+| Optional Teacher Clip & Audio Sync | `references/hybrid_teacher_workflow.md` | `scripts/ingest_audio.py`, `scripts/match_teacher_clip.py` |
+| Plain Whiteboard & Font Rules | `references/whiteboard_mode_rules.md` | `jovibe/whiteboard.py`, `jovibe/drawing.py` |
+| Production Manual (Modes A/B/C) | `docs/PRODUCTION_MANUAL.md` | `scripts/new_project.py`, `scripts/inspect_project.py`, `scripts/produce_video.py` |
+| Storyboard & Dynamic Shot Planning | `docs/STORYBOARD_AND_SHOT_PLANNING.md` | `jovibe/storyboard.py` |
+| Character Rigging & 2D Animation | `docs/CHARACTER_ANIMATION_GUIDE.md` | `jovibe/character.py`, `jovibe/animation.py`, `jovibe/scene.py` |
+| Multi-Track Editing & Transitions | `docs/VIDEO_EDITING_GUIDE.md`, `docs/TRANSITIONS_REFERENCE.md` | `jovibe/editor.py`, `jovibe/transitions.py` |
+| Sound Design & Mixing | `docs/SOUND_DESIGN_GUIDE.md` | `jovibe/audio.py`, `jovibe/sfx_synth.py` |
+| Internal QA & Troubleshooting | `docs/QUALITY_CONTROL.md`, `docs/TROUBLESHOOTING.md` | `jovibe/qa.py` |
